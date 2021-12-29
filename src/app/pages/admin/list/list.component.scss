@@ -1,0 +1,30 @@
+.mat-column-select {
+  $width: 6%;
+  width: $width !important;
+  flex: 0 0 $width !important;
+  word-wrap: break-word !important;
+  white-space: unset !important;
+}
+.mat-column-id {
+  $width: 6%;
+  width: $width !important;
+  flex: 0 0 $width !important;
+  word-wrap: break-word !important;
+  white-space: unset !important;
+}
+
+.mat-column-email {
+  $width: 20%;
+  width: $width !important;
+  flex: 0 0 $width !important;
+  word-wrap: break-word !important;
+  white-space: unset !important;
+}
+
+.mat-column-fullName {
+  $width: 18%;
+  width: $width !important;
+  flex: 0 0 $width !important;
+  word-wrap: break-word !important;
+  white-space: unset !important;
+}

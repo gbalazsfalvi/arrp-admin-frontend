@@ -1,0 +1,15 @@
+export * from './activeCheckController.service';
+import { ActiveCheckControllerService } from './activeCheckController.service';
+export * from './adminController.service';
+import { AdminControllerService } from './adminController.service';
+export * from './authAdminController.service';
+import { AuthAdminControllerService } from './authAdminController.service';
+export * from './clientApiController.service';
+import { ClientApiControllerService } from './clientApiController.service';
+export * from './languageController.service';
+import { LanguageControllerService } from './languageController.service';
+export * from './projectController.service';
+import { ProjectControllerService } from './projectController.service';
+export * from './projectDetailsController.service';
+import { ProjectDetailsControllerService } from './projectDetailsController.service';
+export const APIS = [ActiveCheckControllerService, AdminControllerService, AuthAdminControllerService, ClientApiControllerService, LanguageControllerService, ProjectControllerService, ProjectDetailsControllerService];
