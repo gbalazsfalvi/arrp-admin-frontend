@@ -25,6 +25,12 @@ export const SIDE_NAV_MENU: NavItem[] = [
     iconName: 'fa-user-shield',
     route: '/admins'
   },
+  {
+    displayName: 'menu.admin-management.user',
+    fontAwesome: true,
+    iconName: 'fa-users',
+    route: '/users'
+  },
 
 
 ];

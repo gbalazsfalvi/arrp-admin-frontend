@@ -11,6 +11,8 @@ const routes: Routes = [
       { path: 'profile', component: ProfileComponent },
       { path: 'home', loadChildren: () => import('./pages/home/home.module').then(m => m.HomeModule) },
       { path: 'admins', loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminModule) },
+      { path: 'users', loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
+
       { path: '**', redirectTo: '/home' }
     ],
     canActivate: [AuthGuard]

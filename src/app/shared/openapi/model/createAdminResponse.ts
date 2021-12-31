@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 import { CreateAdminResponseAllOf } from './createAdminResponseAllOf';
-import { AdminDTO } from './adminDTO';
 import { ResponseBase } from './responseBase';
 
 
@@ -19,6 +18,9 @@ export interface CreateAdminResponse {
      * Return code number.
      */
     rc: number;
-    createdAdmin: AdminDTO;
+    /**
+     * String password for authentication.
+     */
+    generatedPassword?: string;
 }
 

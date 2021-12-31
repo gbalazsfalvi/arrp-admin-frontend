@@ -12,4 +12,6 @@ export * from './projectController.service';
 import { ProjectControllerService } from './projectController.service';
 export * from './projectDetailsController.service';
 import { ProjectDetailsControllerService } from './projectDetailsController.service';
-export const APIS = [ActiveCheckControllerService, AdminControllerService, AuthAdminControllerService, ClientApiControllerService, LanguageControllerService, ProjectControllerService, ProjectDetailsControllerService];
+export * from './userController.service';
+import { UserControllerService } from './userController.service';
+export const APIS = [ActiveCheckControllerService, AdminControllerService, AuthAdminControllerService, ClientApiControllerService, LanguageControllerService, ProjectControllerService, ProjectDetailsControllerService, UserControllerService];

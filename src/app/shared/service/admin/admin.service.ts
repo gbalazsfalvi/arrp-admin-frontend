@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import {
-  AdminControllerService, CreateAdminRequest, DeleteAdminsResponse,
+  AdminControllerService, ChangeExpiredPasswordRequest, CreateAdminRequest, DeleteAdminsResponse,
   ModifyAdminRequest, PageAdminSearch,
   PageAdminsResponse,
   ResetAdminPasswordRequest,
@@ -12,7 +12,6 @@ import {
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../../common/datasource-template/akita/akita.service';
 import { removeDiacritics } from '../../common/remove-diacrictis';
-import { ChangeExpiredPasswordRequest } from '../../openapi/model/changeExpiredPasswordRequest';
 import { sha1Hash } from '../auth/auth.service';
 import { LoaderService } from '../loader.service';
 import { AdminControllerWrapperService } from './admin-controller-wrapper.service';

@@ -13,7 +13,7 @@ export class LayoutHeaderComponent extends BaseComponent implements OnInit {
   email = 'ntomic@arenim.com';
   phone1 = '066/123456';
   phone2 = '066/123456';
-  shortName = 'Translator';
+  shortName = 'AR Admin';
 
   agencyStreet;
   agencyTown;

@@ -9,10 +9,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { AdminDTO } from './adminDTO';
 
 
 export interface CreateAdminResponseAllOf { 
-    createdAdmin: AdminDTO;
+    /**
+     * String password for authentication.
+     */
+    generatedPassword?: string;
 }
 

@@ -10,6 +10,7 @@ import { ClientApiControllerService } from './api/clientApiController.service';
 import { LanguageControllerService } from './api/languageController.service';
 import { ProjectControllerService } from './api/projectController.service';
 import { ProjectDetailsControllerService } from './api/projectDetailsController.service';
+import { UserControllerService } from './api/userController.service';
 
 @NgModule({
   imports:      [],
