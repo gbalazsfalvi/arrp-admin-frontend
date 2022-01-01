@@ -11,11 +11,14 @@ import { Admin } from 'src/app/shared/service/admin/admin.model';
 import { AdminService } from 'src/app/shared/service/admin/admin.service';
 import { AdminState } from 'src/app/shared/service/admin/admin.store';
 import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
+import { BanListService } from 'src/app/shared/service/banlist/banlist.service';
 import { LoaderService } from 'src/app/shared/service/loader.service';
 import { NotificationService } from 'src/app/shared/service/notification.service';
 import { User } from 'src/app/shared/service/user/user.model';
 import { UserService } from 'src/app/shared/service/user/user.service';
 import { UserState } from 'src/app/shared/service/user/user.store';
+import { ConfirmUnbanComponent } from '../../banlist/confirm-unban/confirm-unban.component';
+import { ConfirmBanComponent } from '../confirm-ban/confirm-ban.component';
 
 @Component({
   selector: 'app-list',
@@ -34,6 +37,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
 
   constructor(
     private service: UserService,
+    private banService: BanListService,
     private dialog: MatDialog,
     private router: Router,
     private route: ActivatedRoute,
@@ -69,6 +73,43 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
 
   onEdit(row: User){
     this.router.navigate([row.id, 'modify'], { relativeTo: this.route });
+  }
+  onBan(row: User) {
+    const unbanTitle = this.translate.instant('action.ban');
+    const dialogRef = this.dialog.open(ConfirmBanComponent, {
+      width: '500px',
+      disableClose: true,
+      data: row.id
+    });
+    const dialogSub = dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+
+        const deleteParSub = this.banService.create(
+          {ban:{
+            id: 'license:'+row.id,
+            reason: result + ' (' + this.profileService.getUsername() + ')'
+          }}
+        ).subscribe((response) => {
+          this.loaderService.load(false);
+
+          if (response.rc === 0) {
+            this.notify.successMessage('notification.ban.create.success');
+
+          } else {
+            this.notify.errorMessage('notification.ban.create.error');
+
+          }
+
+          this.loadDataSource();
+          this.clearSelection();
+        }, () => this.loaderService.load(false));
+        this.subManager.add(deleteParSub);
+      }
+    }, () => {
+      this.loaderService.load(false);
+      this.notify.errorMessage('notification.unban.delete.error');
+    }, () => this.loaderService.load(false));
+    this.subManager.add(dialogSub);
   }
   searchParams(): PageUserSearch {
    

@@ -159,6 +159,11 @@
                           <mat-icon color="accent">edit</mat-icon>
             
                         </button>
+                        <button mat-icon-button  (click)="onBan(row)"
+                          matTooltip="{{'action.ban' | translate }}" matTooltipPosition="above">
+                          <mat-icon color="warn">block</mat-icon>
+            
+                        </button>
                     </mat-cell>
                 </ng-container>
 

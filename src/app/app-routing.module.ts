@@ -12,6 +12,8 @@ const routes: Routes = [
       { path: 'home', loadChildren: () => import('./pages/home/home.module').then(m => m.HomeModule) },
       { path: 'admins', loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminModule) },
       { path: 'users', loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
+      { path: 'banlist', loadChildren: () => import('./pages/banlist/banlist.module').then(m => m.BanlistModule) },
+      { path: 'jobs', loadChildren: () => import('./pages/job/job.module').then(m => m.JobModule) },
 
       { path: '**', redirectTo: '/home' }
     ],

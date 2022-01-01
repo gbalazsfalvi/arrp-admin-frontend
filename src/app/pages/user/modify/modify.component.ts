@@ -102,7 +102,7 @@ export class ModifyComponent extends BaseComponent implements OnInit {
         firstName: this.userFormGroup.get('firstName').value,
         lastName: this.userFormGroup.get('lastName').value,
         permissionLevel: this.userFormGroup.get('permissionLevel').value,
-        job: this.userFormGroup.get('permissionLevel').value,
+        job: this.userFormGroup.get('job').value,
         jobGrade: this.userFormGroup.get('jobGrade').value,
         dateOfBirth: this.userFormGroup.get('dateOfBirth').value,
         sex: this.userFormGroup.get('sex').value.value,

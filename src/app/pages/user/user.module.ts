@@ -5,13 +5,15 @@ import { CommonBaseModule } from 'src/app/common-base/common-base.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { UserRoutingModule } from './user-routing.module';
 import { ModifyComponent } from './modify/modify.component';
+import { ConfirmBanComponent } from './confirm-ban/confirm-ban.component';
 
 
 
 @NgModule({
   declarations: [
     ListComponent,
-    ModifyComponent
+    ModifyComponent,
+    ConfirmBanComponent
   ],
   imports: [
     SharedModule,

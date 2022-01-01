@@ -21,6 +21,10 @@ export interface PageUserSearchAllOf {
      * Normal string name with numbers and mostly UTF-8 characters.
      */
     lastName?: string;
+    /**
+     * Normal string name with numbers and mostly UTF-8 characters.
+     */
+    job?: string;
     admin?: boolean;
 }
 

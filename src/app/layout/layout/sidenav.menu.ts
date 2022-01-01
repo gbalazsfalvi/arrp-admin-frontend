@@ -31,6 +31,23 @@ export const SIDE_NAV_MENU: NavItem[] = [
     iconName: 'fa-users',
     route: '/users'
   },
-
+  {
+    displayName: 'menu.admin-management.banlist',
+    fontAwesome: true,
+    iconName: 'fa-ban',
+    route: '/banlist'
+  },
+  {
+    displayName: 'menu.admin-management.job',
+    fontAwesome: true,
+    iconName: 'fa-user-md',
+    route: '/jobs'
+  },
+  {
+    displayName: 'menu.admin-management.cars',
+    fontAwesome: true,
+    iconName: 'fa-car',
+    route: '/cars'
+  },
 
 ];
