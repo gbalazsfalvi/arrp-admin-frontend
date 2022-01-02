@@ -24,7 +24,8 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   initSearch: PageAdminSearch = null;
   detailedSearch = false;
   detailedSearchParams: PageAdminSearch = null;
-  
+  isVeryBig;
+  isSuperAdmin: boolean;
   constructor(
     private service: AdminService,
     private dialog: MatDialog,
@@ -46,6 +47,9 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   }
 
   initDataSource(): void {
+    this.isVeryBig = this.profileService.isVeryBig();
+    this.isSuperAdmin = this.profileService.isSuperAdmin();
+
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.admin', path: '/admins', translate: true }
     ];
@@ -125,7 +129,7 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   }
   disableInRowIfLoggedAdmin(admin: Admin) {
 
-    return this.profileService.getAdminId() === admin.id;
+    return this.profileService.getAdminId() === admin.id || !this.isVeryBig;
   }
   onRowClicked(row) {
     if (!this.disableInRowIfLoggedAdmin(row)) {

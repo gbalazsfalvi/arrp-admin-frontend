@@ -96,12 +96,12 @@
                 <mat-label [translate]="'label.actions'">Actions</mat-label>
             </mat-header-cell>
             <mat-cell *matCellDef="let row">
-                <button mat-icon-button (click)="onEdit(row)" matTooltip="{{'action.edit' | translate }}"
+                <button mat-icon-button (click)="onEdit(row)" [disabled]="!isSuperAdmin" matTooltip="{{'action.edit' | translate }}"
                     matTooltipPosition="above">
                     <mat-icon color="accent">edit</mat-icon>
 
                 </button>
-                <button mat-icon-button (click)="onBan(row)" matTooltip="{{'action.ban' | translate }}"
+                <button mat-icon-button (click)="onBan(row)" matTooltip="{{'action.ban' | translate }}" [disabled]="!isTucsok"
                     matTooltipPosition="above">
                     <mat-icon color="warn">block</mat-icon>
 

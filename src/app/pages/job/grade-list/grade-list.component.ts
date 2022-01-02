@@ -28,6 +28,7 @@ export class GradeListComponent extends BaseList<JobGrade, JobGradesState, PageJ
 
   valueForm:  FormControl = new FormControl();
   labelForm: FormControl = new FormControl();
+  isSuperAdmin: boolean;
 
 
   constructor(
@@ -51,7 +52,8 @@ export class GradeListComponent extends BaseList<JobGrade, JobGradesState, PageJ
   }
 
   initDataSource(): void {
-   
+    this.isSuperAdmin = this.profileService.isSuperAdmin();
+
     this.sort.active = 'identifier';
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
@@ -98,7 +100,7 @@ export class GradeListComponent extends BaseList<JobGrade, JobGradesState, PageJ
       if (result) {
 
         const deleteParSub = this.service.modify(
-            {grade: row.grade, jobName: row.jobName, salary: result}
+            {grade: row.grade, jobName: row.id, salary: result}
         ).subscribe((response) => {
           this.loaderService.load(false);
 

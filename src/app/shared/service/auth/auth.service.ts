@@ -57,10 +57,10 @@ export class AuthService {
         lastName: response.adminProfile.lastName,
         email: response.adminProfile.email,
         isPasswordExpired,
-        permission: [1],
+        role: response.adminProfile.role,
         ownedPermissions: response.adminProfile.ownedPermissions,
         language: response.adminProfile.language.toString().toLowerCase(),
-        theme: response.adminProfile.theme
+        theme: response.adminProfile.theme,
       }
       this.profileService.updateProfile(profile);
       return response;

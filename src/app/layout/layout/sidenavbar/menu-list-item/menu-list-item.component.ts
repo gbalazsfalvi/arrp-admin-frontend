@@ -15,7 +15,7 @@ export class MenuListItemComponent implements OnInit {
   @HostBinding('attr.aria-expanded') ariaExpanded = this.expanded;
   @Input() item: NavItem;
   @Input() depth: number;
-
+  
   constructor(
     public router: Router
   ) {

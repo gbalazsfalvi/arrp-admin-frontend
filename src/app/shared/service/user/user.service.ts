@@ -4,8 +4,8 @@ import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../../common/datasource-template/akita/akita.service';
 import { removeDiacritics } from '../../common/remove-diacrictis';
-import { PageUserSearch, UserControllerService, PageUsersResponse } from '../../openapi';
-import { ModifyUserRequest } from '../../openapi/model/modifyUserRequest';
+import { PageUserSearch, UserControllerService, PageUsersResponse, ModifyUserRequest } from '../../openapi';
+import { StatisticsRequest } from '../../openapi/model/statisticsRequest';
 import { sha1Hash } from '../auth/auth.service';
 import { LoaderService } from '../loader.service';
 import { UserControllerWrapperService } from './user-controller-wrapper.service';
@@ -82,6 +82,10 @@ export class UserService extends BasePageableAkitaService<User, UserState, PageU
 
   modify(request: ModifyUserRequest) {
     return this.controller.modifyUser(request).pipe();
+  }
+
+  statistics() {
+    return this.controller.getStatistics({}).pipe();
   }
 
  

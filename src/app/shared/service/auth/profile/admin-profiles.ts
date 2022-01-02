@@ -10,6 +10,7 @@ export interface AdminProfile {
   authorization?: string;
   isPasswordExpired?: boolean;
   permission?: number[];
+  role?: number;
   ownedPermissions?: OwnedPermission[];
   language?: string;
   theme?: string;
@@ -30,6 +31,7 @@ export class AdminProfileModel {
   ownedPermissions?: OwnedPermission[];
   language: string;
   theme: string;
+  role: number;
 
 
   constructor() {
@@ -53,11 +55,12 @@ export class AdminProfileModel {
       permissions: this.permissions,
       ownedPermissions: this.ownedPermissions,
       language: this.language,
-      theme: this.theme
+      theme: this.theme,
+      role: this.role
     });
   }
 
-  public save(adminProfile: AdminProfile) {
+  public save(adminProfile: AdminProfile) {    
     Object.assign(this, adminProfile);
     this.saveToSession();
   }
@@ -80,6 +83,7 @@ export class AdminProfileModel {
     this.ownedPermissions = undefined;
     this.language = undefined;
     this.theme = undefined;
+    this.role = undefined;
   }
 
   isBase64(str): boolean {

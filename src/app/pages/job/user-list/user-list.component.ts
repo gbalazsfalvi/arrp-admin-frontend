@@ -30,6 +30,8 @@ export class UserListComponent extends BaseList<User, UserState, PageUserSearch>
   initSearch: PageAdminSearch = null;
   detailedSearch = false;
   detailedSearchParams: PageUserSearch = null;
+  isSuperAdmin: boolean;
+  isTucsok: boolean;
 
   constructor(
     private service: UserService,
@@ -55,6 +57,9 @@ export class UserListComponent extends BaseList<User, UserState, PageUserSearch>
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
   }
   initDataSource(): void {
+    this.isSuperAdmin = this.profileService.isSuperAdmin();
+    this.isTucsok = this.profileService.isTucsok();
+
     this.sort.active = 'jobGrade';
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;

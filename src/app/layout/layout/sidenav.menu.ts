@@ -5,6 +5,7 @@ export interface NavItem {
   iconName?: string;
   route?: string;
   children?: NavItem[];
+  role?: number;
 }
 
 export const SIDE_NAV_MENU: NavItem[] = [
@@ -23,6 +24,7 @@ export const SIDE_NAV_MENU: NavItem[] = [
     displayName: 'menu.admin-management.admin',
     fontAwesome: true,
     iconName: 'fa-user-shield',
+    role: 8,
     route: '/admins'
   },
   {
@@ -35,7 +37,9 @@ export const SIDE_NAV_MENU: NavItem[] = [
     displayName: 'menu.admin-management.banlist',
     fontAwesome: true,
     iconName: 'fa-ban',
-    route: '/banlist'
+    route: '/banlist',
+    role: 6,
+
   },
   {
     displayName: 'menu.admin-management.job',
@@ -48,6 +52,25 @@ export const SIDE_NAV_MENU: NavItem[] = [
     fontAwesome: true,
     iconName: 'fa-car',
     route: '/cars'
+  },
+  {
+    displayName: 'menu.admin-management.bank',
+    fontAwesome: true,
+    iconName: 'fa-piggy-bank',
+    route: '/bank'
+  },
+  {
+    displayName: 'menu.admin-management.pp',
+    fontAwesome: true,
+    iconName: 'fa-money-bill-alt',
+    route: '/premium'
+  },
+  {
+    displayName: 'menu.admin-management.weblog',
+    fontAwesome: true,
+    iconName: 'fa-list-alt',
+    route: '/weblog',
+    role: 8,
   },
 
 ];

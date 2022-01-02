@@ -34,6 +34,8 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
   initSearch: PageAdminSearch = null;
   detailedSearch = false;
   detailedSearchParams: PageUserSearch = null;
+  isSuperadmin: boolean;
+  isTucsok: boolean;
 
   constructor(
     private service: UserService,
@@ -59,6 +61,8 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
   }
   initDataSource(): void {
+    this.isSuperadmin = this.profileService.isSuperAdmin();
+    this.isTucsok = this.profileService.isTucsok();
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.user', path: '/users', translate: true }
     ];

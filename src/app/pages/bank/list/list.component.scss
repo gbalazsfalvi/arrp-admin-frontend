@@ -1,0 +1,52 @@
+
+.mat-column-select {
+    $width: 4%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  
+.mat-column-id {
+    $width: 5%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-receiverId {
+    $width: 22%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-receiverName {
+    $width: 10%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-date {
+    $width: 13%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-value {
+    $width: 6%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-senderId {
+    $width: 22%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+

@@ -67,12 +67,6 @@ export class ModifyComponent extends BaseComponent implements OnInit {
       });
       this.subManager.add(adminSub);
     }
-    const ownedProjectIds = this.profileService.getOwnedPermissions().filter(o => o.owner).map(o => o.projectId);
-    const notOwnedProjectIds = this.profileService.getOwnedPermissions().filter(o => !o.owner).map(o => o.projectId);
-
-    const selectedAdminOwnedProjectIds = this.admin.ownedPermissions.filter(p => p.owner).map(p => p.projectId);
-    const selectedAdminNotOwnedProjectIds = this.admin.ownedPermissions.filter(p => !p.owner).map(p => p.projectId);
-
     
 
     const ownedPermissions = this.profileService.getOwnedPermissions();

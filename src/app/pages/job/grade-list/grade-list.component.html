@@ -64,7 +64,7 @@
                     <mat-icon color="accent">edit</mat-icon>
 
                 </button> -->
-                <button mat-icon-button (click)="editSalary(row)" matTooltip="{{'job.edit-salary' | translate }}"
+                <button mat-icon-button (click)="editSalary(row)" matTooltip="{{'job.edit-salary' | translate }}" [disabled]="!isSuperAdmin"
                     matTooltipPosition="above">
                     <mat-icon color="accent">attach_money</mat-icon>
 

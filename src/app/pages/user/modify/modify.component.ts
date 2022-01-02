@@ -36,11 +36,12 @@ export class ModifyComponent extends BaseComponent implements OnInit {
   sexList = [
     { name: 'Férfi', value: 'm' },
     { name: 'Nő', value: 'f'},
-    
   ];
 
   sources: string[] = [];
   user: User;
+  isSuperadmin: boolean;
+  osTucsok: boolean;
   constructor(
     private router: Router,
     private route: ActivatedRoute,
@@ -56,6 +57,7 @@ export class ModifyComponent extends BaseComponent implements OnInit {
 
 
   ngOnInit() {
+    
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.user', path: '/users', translate: true },
     ];
@@ -73,6 +75,7 @@ export class ModifyComponent extends BaseComponent implements OnInit {
       });
       this.subManager.add(adminSub);
     }
+    
   }
 
   private updateForm() {

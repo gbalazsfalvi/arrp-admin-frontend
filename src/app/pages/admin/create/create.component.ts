@@ -30,7 +30,13 @@ export class CreateComponent extends BaseComponent implements OnInit {
   });
 
   sources: string[] = [];
+  permissionList = [
+    { name: 'Csotany (1)', value: 4 },
+    { name: 'Tucsok (2)', value: 6},
+    { name: 'SzuperBig (3)', value: 8},
+    { name: 'VeryBigBig (4)', value: 10},
 
+  ]; 
   constructor(
     private router: Router,
     private route: ActivatedRoute,
@@ -64,18 +70,20 @@ export class CreateComponent extends BaseComponent implements OnInit {
         lastName: this.adminFormGroup.get('lastName').value,
         email: this.adminFormGroup.get('email').value,
         password: 'password',
-        role: 1
+        role: this.adminFormGroup.get('permission').value.value,
 
       }
 
     };
     this.loaderService.load(true);
-    const createSub = this.service.create(request).subscribe((response: BaseResponse) => {
+    const createSub = this.service.create(request).subscribe((response) => {
       if (response.rc === 0) {
         this.notify.successMessage('notification.admin.create.success');
         this.adminFormGroup.reset();
         this.navigateToParent();
         this.loaderService.load(false);
+        alert('Generált jelszó: '+ response.generatedPassword)
+
       } else {
         this.notify.errorMessageWithRc('notification.admin.create.error', response.rc);
         this.loaderService.load(false);

@@ -3,6 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './auth/auth.guard';
 import { LayoutComponent } from './layout/layout/layout.component';
 import { ProfileComponent } from './layout/profile/profile.component';
+import { AdminGuard } from './pages/admin/admin.guard';
+import { BanListGuard } from './pages/banlist/banlist.guard';
 
 const routes: Routes = [
   { path: 'login', loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule) },
@@ -10,10 +12,12 @@ const routes: Routes = [
     path: '', component: LayoutComponent, children: [
       { path: 'profile', component: ProfileComponent },
       { path: 'home', loadChildren: () => import('./pages/home/home.module').then(m => m.HomeModule) },
-      { path: 'admins', loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminModule) },
+      { path: 'admins', loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminModule), canActivate: [AdminGuard] },
       { path: 'users', loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
-      { path: 'banlist', loadChildren: () => import('./pages/banlist/banlist.module').then(m => m.BanlistModule) },
+      { path: 'banlist', loadChildren: () => import('./pages/banlist/banlist.module').then(m => m.BanlistModule), canActivate: [BanListGuard] },
       { path: 'jobs', loadChildren: () => import('./pages/job/job.module').then(m => m.JobModule) },
+      { path: 'cars', loadChildren: () => import('./pages/cars/cars.module').then(m => m.CarsModule) },
+      { path: 'bank', loadChildren: () => import('./pages/bank/bank.module').then(m => m.BankModule) },
 
       { path: '**', redirectTo: '/home' }
     ],

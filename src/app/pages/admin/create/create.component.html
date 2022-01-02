@@ -24,6 +24,9 @@
                         <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.email"
                             name="label.email">
                         </ct-input-text>
+                        <ct-select-box class="margin-top-10" [control]="adminFormGroup.controls.permission" [list]="permissionList"
+                            name="label.permission-level">
+                        </ct-select-box>
                     </div>
                 </div>
 

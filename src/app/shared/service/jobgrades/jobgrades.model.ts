@@ -1,14 +1,13 @@
 import { Identifiable } from "../../common/base-entity";
-import { JobGradesDTO } from "../../openapi/model/jobGradesDTO";
-import { JobsDTO } from "../../openapi/model/jobsDTO";
+import { JobGradesDTO } from "../../openapi";
 import { JobGradesState } from "./jobgrades.store";
 
 
 
 export interface JobGrade extends Identifiable<JobGradesState> {
-  jobName?: string;
+  id?: string;
   grade?: number;
-  name?: number;
+  name?: string;
   label?: string;
   salary?: number;
 }
@@ -17,7 +16,7 @@ export function toJobGrades(dtos: JobGradesDTO[]): JobGrade[] {
 }
 export function toJobGrade(jobDTO: JobGradesDTO): JobGrade {
   return {
-    jobName: jobDTO.jobName,
+    id: jobDTO.jobName,
     grade: jobDTO.grade,
     name: jobDTO.name,
     label: jobDTO.label,

@@ -7,7 +7,7 @@ import { AdminProfile, AdminProfileModel } from './admin-profiles';
   providedIn: 'root'
 })
 export class AdminProfileService {
-
+  
   profileModel: AdminProfileModel;
   constructor() {
     this.profileModel = new AdminProfileModel();
@@ -27,6 +27,22 @@ export class AdminProfileService {
     sessionStorage.clear();
     this.profileModel = new AdminProfileModel();
     resetStores();
+  }
+  public isVeryBig(){
+    return this.profileModel.role == 10;
+  }
+  public getRole() {
+    return this.profileModel.role;
+  }
+
+  public isSuperAdmin(){
+    return this.profileModel.role == 10 || this.profileModel.role == 8;
+  }
+  public isTucsok(){
+    return this.profileModel.role == 10 || this.profileModel.role == 8 || this.profileModel.role == 6 ;
+  }
+  public isBirka(){
+    return this.profileModel.role == 10 || this.profileModel.role == 8 || this.profileModel.role == 6 || this.profileModel.role == 4;
   }
 
   public getAdminId(): number {

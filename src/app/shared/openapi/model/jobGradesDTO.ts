@@ -21,9 +21,9 @@ export interface JobGradesDTO {
      */
     grade?: number;
     /**
-     * Counter quantity.
+     * Normal string name with numbers and mostly UTF-8 characters.
      */
-    name?: number;
+    name?: string;
     /**
      * Description to any object with pattern, maximum length is 255. 
      */
