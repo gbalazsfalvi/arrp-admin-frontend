@@ -60,6 +60,12 @@ export const SIDE_NAV_MENU: NavItem[] = [
     route: '/bank'
   },
   {
+    displayName: 'menu.admin-management.inventory',
+    fontAwesome: true,
+    iconName: 'fa-box-open',
+    route: '/inventory',
+  },
+  {
     displayName: 'menu.admin-management.pp',
     fontAwesome: true,
     iconName: 'fa-money-bill-alt',
@@ -72,5 +78,6 @@ export const SIDE_NAV_MENU: NavItem[] = [
     route: '/weblog',
     role: 8,
   },
+  
 
 ];

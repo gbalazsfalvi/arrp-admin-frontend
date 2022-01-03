@@ -67,6 +67,7 @@
 	"label.sex": "Nem",
 	"label.from-date":"Dátum - TÓL",
 	"label.to-date":"Dátum - IG",
+	"menu.admin-management.inventory":"Inventory",
 	"label.permission-level": "Adminszint",
 	"notification.edit.plate.success":"Rendszám elmentve",
 	"menu.admin-management.bank":"Bank Tranzakciók",

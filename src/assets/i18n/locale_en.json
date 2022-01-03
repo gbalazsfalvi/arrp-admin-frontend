@@ -34,7 +34,7 @@
 	"banlist.minute": "Minute",
 	"bank.receiverId": "Receiver ID",
 	"bank.minValue":"Minimum value",
-
+	"menu.admin-management.inventory":"Inventory",
 	"bank.receiverName": "Receiver name",
 	"bank.senderId": "Sender ID",
 	"bank.senderName": "Sender name",

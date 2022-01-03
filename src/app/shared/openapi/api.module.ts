@@ -10,6 +10,7 @@ import { BankControllerService } from './api/bankController.service';
 import { BanlistControllerService } from './api/banlistController.service';
 import { CarsControllerService } from './api/carsController.service';
 import { ClientApiControllerService } from './api/clientApiController.service';
+import { InventoryControllerService } from './api/inventoryController.service';
 import { JobgradesControllerService } from './api/jobgradesController.service';
 import { JobsControllerService } from './api/jobsController.service';
 import { LanguageControllerService } from './api/languageController.service';
