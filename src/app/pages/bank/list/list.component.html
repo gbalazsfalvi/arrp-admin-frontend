@@ -47,8 +47,7 @@
                 </ct-search>
             </div>
             <div class="col-lg-3">
-                <ct-input-number class="margin-top-10 " [control]="minValueForm"
-                    name="bank.minValue">
+                <ct-input-number class="margin-top-10 " [control]="minValueForm" name="bank.minValue">
                 </ct-input-number>
             </div>
             <div class="col-lg-3">
@@ -85,7 +84,7 @@
                     </mat-cell>
                 </ng-container>
                 <ng-container matColumnDef="receiverId">
-                    <mat-header-cell *matHeaderCellDef>
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
                         <mat-label [translate]="'bank.receiverId'">receiverId</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
@@ -103,7 +102,7 @@
                     </mat-cell>
                 </ng-container>
                 <ng-container matColumnDef="senderId">
-                    <mat-header-cell *matHeaderCellDef>
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
                         <mat-label [translate]="'bank.senderId'">senderId</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
@@ -121,20 +120,22 @@
                     </mat-cell>
                 </ng-container>
                 <ng-container matColumnDef="date">
-                    <mat-header-cell *matHeaderCellDef>
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
                         <mat-label [translate]="'bank.date'">date</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <mat-label>{{element.date}}</mat-label>
+                        <mat-label>
+                            <ct-display-date [date]="element.date"></ct-display-date>
+                        </mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>
                 <ng-container matColumnDef="value">
-                    <mat-header-cell *matHeaderCellDef>
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
                         <mat-label [translate]="'bank.value'">value</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <mat-label>{{element.value}}</mat-label>
+                        <mat-label>{{formatNumber(element.value)}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>
@@ -143,7 +144,10 @@
                         <mat-label [translate]="'bank.type'">type</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <mat-label>{{element.type}}</mat-label>
+                        <mat-label>{{element.type == 'transfer' ? 'utalás' :''}}</mat-label>
+                        <mat-label>{{element.type == 'withdraw' ?'kivétel':''}}</mat-label>
+                        <mat-label>{{element.type == 'deposit' ?'berakás':''}}</mat-label>
+
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>

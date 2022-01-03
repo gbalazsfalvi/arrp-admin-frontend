@@ -22,6 +22,7 @@ export class ListComponent extends BaseList<Job, JobsState, PageJobsSearch> {
 
   valueForm:  FormControl = new FormControl();
   labelForm: FormControl = new FormControl();
+  isSuperadmin: boolean;
 
 
   constructor(
@@ -44,6 +45,7 @@ export class ListComponent extends BaseList<Job, JobsState, PageJobsSearch> {
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
   }
   initDataSource(): void {
+    this.isSuperadmin = this.profileService.isSuperAdmin();
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.job', path: '/jobs', translate: true }
     ];

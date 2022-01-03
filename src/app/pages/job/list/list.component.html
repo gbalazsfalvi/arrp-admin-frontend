@@ -75,9 +75,10 @@
                     </mat-header-cell>
                     <mat-cell *matCellDef="let row">
                         <button mat-icon-button  (click)="onEdit(row)"
-                          matTooltip="{{'action.edit-label' | translate }}" matTooltipPosition="above">
-                          <mat-icon color="accent">edit</mat-icon>
-            
+                          matTooltip="{{'action.edit-label' | translate }}" matTooltipPosition="above" [disabled]="!isSuperadmin">
+                          <mat-icon *ngIf="isSuperadmin" color="accent">edit</mat-icon>
+                          <mat-icon *ngIf="!isSuperadmin" color="disabled">edit</mat-icon>
+
                         </button>
                         <button mat-icon-button  (click)="onDetails(row)"
                           matTooltip="{{'project.details' | translate }}" matTooltipPosition="above">

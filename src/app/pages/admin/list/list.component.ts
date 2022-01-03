@@ -39,7 +39,7 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   }
 
   initColumns(): string[] {
-    return ['select', 'id', 'username', 'fullName',  'email', 'created', 'actions'];
+    return ['select', 'id', 'username', 'fullName', 'role', 'email', 'created', 'actions'];
   }
 
   initColumnsOnDevice(): string[] {

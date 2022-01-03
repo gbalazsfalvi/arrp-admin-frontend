@@ -7,23 +7,25 @@ import { PageInventorySearch, PageJobsSearch } from 'src/app/shared/openapi';
 import { Admin } from 'src/app/shared/service/admin/admin.model';
 import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
 import { Inventory } from 'src/app/shared/service/inventory/inventory.model';
+import { InventoryService } from 'src/app/shared/service/inventory/inventory.service';
 import { InventoryState } from 'src/app/shared/service/inventory/inventory.store';
 import { Job } from 'src/app/shared/service/jobs/jobs.model';
 import { JobService } from 'src/app/shared/service/jobs/jobs.service';
 import { JobsState } from 'src/app/shared/service/jobs/jobs.store';
+import { ViewInvComponent } from '../view-inv/view-inv.component';
 
 @Component({
-  selector: 'app-list',
+  selector: 'app-other-list',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss']
 })
 export class ListComponent extends BaseList<Inventory, InventoryState, PageInventorySearch> {
 
-  valueForm:  FormControl = new FormControl();
+  ownerForm:  FormControl = new FormControl();
   labelForm: FormControl = new FormControl();
 
   constructor(
-    private service: JobService,
+    private service: InventoryService,
     private dialog: MatDialog,
     private router: Router,
     private route: ActivatedRoute,
@@ -54,16 +56,17 @@ export class ListComponent extends BaseList<Inventory, InventoryState, PageInven
     this.loadDataSource();
   }
 
-  searchParams(): PageJobsSearch {
+  searchParams(): PageInventorySearch {
    
     return {
-      value: this.valueForm.value ? this.valueForm.value : null,
-      label: this.labelForm.value ? this.labelForm.value : null,
+      owner: this.ownerForm.value ? this.ownerForm.value : null,
+      plate: this.labelForm.value ? this.labelForm.value : null,
+      other:true
     };
   }
 
   initFilter(): void {
-    this.searchControlInit(this.valueForm);
+    this.searchControlInit(this.ownerForm);
     this.searchControlInit(this.labelForm);
 
   }
@@ -81,12 +84,12 @@ export class ListComponent extends BaseList<Inventory, InventoryState, PageInven
       super.onRowClicked(row);
     }
   }
-  onEdit(row: Job) {
-    this.router.navigate([row.id, 'modify'], { relativeTo: this.route });
-  }
-  onDetails(row: Job) {
-    this.savePage();
-    this.router.navigate([row.id, 'details'], { relativeTo: this.route });
+  viewInventory(row: Inventory) {
+    const dialogRef = this.dialog.open(ViewInvComponent, {
+      minWidth: '650px',
+      disableClose: true,
+      data: row
+    });
   }
 
 }

@@ -29,7 +29,7 @@ export class CtDisplayDateComponent extends BaseComponent implements OnInit, OnC
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.date) {
       this.date = changes.date.currentValue;
-      this.dateStr = DateUtil.getDate(changes.date.currentValue);
+      this.dateStr = DateUtil.getFullDateTime(changes.date.currentValue);
     }
   }
 }
