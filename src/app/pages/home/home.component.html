@@ -18,38 +18,52 @@
       <mat-card style="width: 100%;">
         <mat-card-title>Online játékosok</mat-card-title>
         <mat-card-subtitle>{{currentNumber}}<br>Összes regisztrált játékos: {{allNumber}}</mat-card-subtitle>
-        <mat-card-content >
+        <mat-card-content>
           <div class="example-header">
-            <mat-form-field>
+            <mat-form-field style="margin-right: 20px;">
               <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Szűrés">
             </mat-form-field>
+            <button mat-mini-fab color="base" (click)="refreshIcon()">
+              <mat-icon>refresh</mat-icon>
+            </button>
           </div>
           <div class="example-container mat-elevation-z8">
 
-            <mat-table [dataSource]="dataSource" matSort>
+            <mat-table [dataSource]="dataSource" [class.isMobile]="isMobile" matSort>
 
               <!-- ID Column -->
               <ng-container matColumnDef="id">
-                <mat-header-cell *matHeaderCellDef mat-sort-header> ID </mat-header-cell>
-                <mat-cell *matCellDef="let row"> {{row.id}} </mat-cell>
+                <mat-header-cell *matHeaderCellDef mat-sort-header>ID</mat-header-cell>
+                <mat-cell *matCellDef="let row">
+                  <span class="mobile-label">ID</span>
+                  {{row.id}}
+                </mat-cell>
               </ng-container>
 
 
               <!-- Name Column -->
               <ng-container matColumnDef="name">
                 <mat-header-cell *matHeaderCellDef mat-sort-header> Név </mat-header-cell>
-                <mat-cell *matCellDef="let row"> {{row.name}} </mat-cell>
+                <mat-cell *matCellDef="let row">
+                  <span class="mobile-label" [translate]="'label.name'">username</span>
+                  {{row.name}}
+                </mat-cell>
               </ng-container>
 
               <!-- Color Column -->
               <ng-container matColumnDef="identifier">
                 <mat-header-cell *matHeaderCellDef mat-sort-header> License </mat-header-cell>
-                <mat-cell *matCellDef="let row" [style.color]="row.color"> {{row.identifiers ? row.identifiers[0] : row.identifier}} </mat-cell>
+                <mat-cell *matCellDef="let row" [style.color]="row.color">
+                  <span class="mobile-label" [translate]="'License'">ID</span>
+                  {{row.identifiers ? row.identifiers[0] : row.identifier}}
+                </mat-cell>
               </ng-container>
 
               <ng-container matColumnDef="ping">
                 <mat-header-cell *matHeaderCellDef mat-sort-header> Ping </mat-header-cell>
-                <mat-cell *matCellDef="let row" [style.color]="row.color"> {{row.ping}} </mat-cell>
+                <mat-cell *matCellDef="let row" [style.color]="row.color"> <span class="mobile-label"
+                    [translate]="'Ping'">Ping</span>
+                  {{row.ping}} </mat-cell>
               </ng-container>
               <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
               <mat-row *matRowDef="let row; columns: displayedColumns;">

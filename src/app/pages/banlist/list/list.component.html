@@ -39,7 +39,7 @@
     <ct-page-footer>
         <div class="mat-elevation-z8">
 
-            <mat-table [dataSource]="dataSource.data" matSort>
+            <mat-table [dataSource]="dataSource.data"  [class.isMobile]="isMobile" matSort>
                 <!-- Checkbox Column default -->
                 <ng-container matColumnDef="select">
                     <mat-header-cell *matHeaderCellDef>
@@ -58,6 +58,7 @@
                         <mat-label>License</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'License'">License</span>
                         <mat-label><b>{{element.id}}</b></mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -67,6 +68,7 @@
                         <mat-label [translate]="'banlist.reason'">Reason</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'banlist.reason'">banlist.reason</span>
                         <mat-label>{{element.reason}}</mat-label>
                         <span class="margin-left-5"></span>
                         <mat-icon *ngIf="disableInRowIfLoggedAdmin(element)" color="accent">person</mat-icon>
@@ -77,6 +79,7 @@
                         <mat-label [translate]="'banlist.playerIp'">playerIp</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'banlist.playerIp'">banlist.reason</span>
                         <mat-label>{{element.playerIp}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -86,6 +89,7 @@
                         <mat-label [translate]="'banlist.minute'">minute</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'banlist.minute'">banlist.reason</span>
                         <mat-label>{{element.minute}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -104,6 +108,8 @@
                         <mat-label [translate]="'banlist.permanent'">Permanent</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'banlist.permanent'">banlist.reason</span>
+
                         <mat-label>{{element.permanent == 0 ? 'Nem' : ''}}</mat-label>
                         <mat-label>{{element.permanent == 1 ? 'Igen' : ''}}</mat-label>
 
@@ -115,6 +121,7 @@
                         <mat-label [translate]="'label.actions'">Actions</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let row">
+                        <span class="mobile-label" [translate]="'label.actions'">banlist.reason</span>
                         <button mat-icon-button  (click)="onUnban(row)"
                           matTooltip="{{'action.unban' | translate }}" matTooltipPosition="above">
                           <mat-icon color="warn">check_circle_outline</mat-icon>

@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
+import { BaseComponent } from 'src/app/shared/common/base-component';
 import { UserService } from 'src/app/shared/service/user/user.service';
 import { UserStore } from 'src/app/shared/service/user/user.store';
 
@@ -10,7 +11,7 @@ import { UserStore } from 'src/app/shared/service/user/user.store';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent extends BaseComponent implements OnInit {
 
   displayedColumns = ['id', 'name', 'identifier', 'ping'];
   dataSource: MatTableDataSource<UserData>;
@@ -23,6 +24,7 @@ export class HomeComponent implements OnInit {
   allPlayersList: any;
 
   constructor(private service: UserService) {
+    super();
     // Create 100 users
     const users: UserData[] = [];
     for (let i = 1; i <= 100; i++) { users.push(createNewUser(i)); }
@@ -40,6 +42,16 @@ export class HomeComponent implements OnInit {
     this.sort.active = 'id'
     this.dataSource.sort = this.sort;
   }
+  refreshIcon() {
+    this.service.statistics().subscribe((resp) => {
+      this.currentNumber = resp.currentNumber;
+      this.allNumber = resp.allNumber;
+      this.allPlayers = resp.userList;
+      this.allPlayersList = JSON.parse(this.allPlayers)
+      this.dataSource.data = this.allPlayersList;
+    });
+
+  }
 
   applyFilter(filterValue: string) {
     filterValue = filterValue.trim(); // Remove whitespace
@@ -54,15 +66,15 @@ export class HomeComponent implements OnInit {
       this.allPlayers = resp.userList;
       this.allPlayersList = JSON.parse(this.allPlayers)
       this.dataSource.data = this.allPlayersList;
-            
+
     });
   }
 
 }
 function createNewUser(id: number): UserData {
   const name =
-      NAMES[Math.round(Math.random() * (NAMES.length - 1))] + ' ' +
-      NAMES[Math.round(Math.random() * (NAMES.length - 1))].charAt(0) + '.';
+    NAMES[Math.round(Math.random() * (NAMES.length - 1))] + ' ' +
+    NAMES[Math.round(Math.random() * (NAMES.length - 1))].charAt(0) + '.';
 
   return {
     id: id.toString(),

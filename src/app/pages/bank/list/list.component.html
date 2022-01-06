@@ -60,7 +60,7 @@
     <ct-page-footer>
         <div class="mat-elevation-z8">
 
-            <mat-table [dataSource]="dataSource.data" matSort>
+            <mat-table [dataSource]="dataSource.data" matSort [class.isMobile]="isMobile">
                 <!-- Checkbox Column default -->
                 <ng-container matColumnDef="select">
                     <mat-header-cell *matHeaderCellDef>
@@ -79,6 +79,7 @@
                         <mat-label>ID</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'ID'">ID</span>
                         <mat-label><b>{{element.id}}</b></mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -88,6 +89,8 @@
                         <mat-label [translate]="'bank.receiverId'">receiverId</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'bank.receiverId'">ID</span>
+
                         <mat-label>{{element.receiverId}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -97,6 +100,8 @@
                         <mat-label [translate]="'bank.receiverName'">receiverName</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'bank.receiverName'">ID</span>
+
                         <mat-label>{{element.receiverName}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -106,6 +111,8 @@
                         <mat-label [translate]="'bank.senderId'">senderId</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'bank.senderId'">ID</span>
+
                         <mat-label>{{element.senderId}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -115,6 +122,8 @@
                         <mat-label [translate]="'bank.senderName'">senderName</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'bank.senderName'">ID</span>
+
                         <mat-label>{{element.senderName}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -124,6 +133,7 @@
                         <mat-label [translate]="'bank.date'">date</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'bank.date'">ID</span>
                         <mat-label>
                             <ct-display-date [date]="element.date"></ct-display-date>
                         </mat-label>
@@ -135,6 +145,7 @@
                         <mat-label [translate]="'bank.value'">value</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'bank.value'">ID</span>
                         <mat-label>{{formatNumber(element.value)}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -144,6 +155,7 @@
                         <mat-label [translate]="'bank.type'">type</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'bank.type'">ID</span>
                         <mat-label>{{element.type == 'transfer' ? 'utalás' :''}}</mat-label>
                         <mat-label>{{element.type == 'withdraw' ?'kivétel':''}}</mat-label>
                         <mat-label>{{element.type == 'deposit' ?'berakás':''}}</mat-label>

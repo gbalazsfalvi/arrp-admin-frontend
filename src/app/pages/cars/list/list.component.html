@@ -38,8 +38,7 @@
     </ct-page-content>
     <ct-page-footer>
         <div class="mat-elevation-z8">
-
-            <mat-table [dataSource]="dataSource.data" matSort>
+            <mat-table [dataSource]="dataSource.data" matSort [class.isMobile]="isMobile">
                 <!-- Checkbox Column default -->
                 <ng-container matColumnDef="select">
                     <mat-header-cell *matHeaderCellDef>
@@ -58,6 +57,8 @@
                         <mat-label [translate]="'car.owner'">owner</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'car.owner'">username</span>
+
                         <mat-label><b>{{element.owner}}</b></mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -67,6 +68,7 @@
                         <mat-label [translate]="'car.plate'">plate</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'car.plate'">username</span>
                         <mat-label>{{element.id}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -76,6 +78,7 @@
                         <mat-label [translate]="'label.job.title'">job</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.job.title'">username</span>
                         <mat-label>{{element.job ? element.job : '-'}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -87,17 +90,18 @@
                         <mat-label [translate]="'label.actions'">Actions</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let row">
-                        <button mat-icon-button (click)="changePlate(row)"
-                            matTooltip="{{'action.edit' | translate }}" matTooltipPosition="above">
+                        <span class="mobile-label" [translate]="'label.actions'">username</span>
+                        <button mat-icon-button (click)="changePlate(row)" matTooltip="{{'action.edit' | translate }}"
+                            matTooltipPosition="above">
                             <mat-icon color="accent">edit</mat-icon>
 
                         </button>
-                        <button mat-icon-button (click)="onDeleteRow(row)"
-                            matTooltip="{{'action.delete' | translate }}" matTooltipPosition="above">
+                        <button mat-icon-button (click)="onDeleteRow(row)" matTooltip="{{'action.delete' | translate }}"
+                            matTooltipPosition="above">
                             <mat-icon color="warn">delete</mat-icon>
 
                         </button>
-                        
+
                     </mat-cell>
                 </ng-container>
 

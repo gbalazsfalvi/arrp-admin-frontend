@@ -51,6 +51,7 @@ export class ListComponent extends BaseList<Bank, BankState, PageBankSearch> {
   formatNumber(num) {
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
   }
+  
   initDataSource(): void {
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.bank', path: '/bank', translate: true }

@@ -23,9 +23,9 @@
     </mat-toolbar>
   </ct-page-content>
   <ct-page-footer>
-    <div class="mat-elevation-z8">
+    <div class="example-container mat-elevation-z8">
 
-      <mat-table [dataSource]="dataSource.data" matSort>
+      <mat-table [dataSource]="dataSource.data" [class.isMobile]="isMobile" matSort>
         <!-- Checkbox Column default -->
         <ng-container matColumnDef="select">
           <mat-header-cell *matHeaderCellDef>
@@ -45,6 +45,7 @@
             <mat-label>ID</mat-label>
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
+            <span class="mobile-label">ID:<br></span>
             <mat-label>{{element.id}}</mat-label>
             <span class="margin-left-5"></span>
           </mat-cell>
@@ -55,6 +56,7 @@
             <mat-label [translate]="'label.username'">Username</mat-label>
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
+            <span class="mobile-label" [translate]="'label.username'">username</span>
             <mat-label>{{element.username}}</mat-label>
             <span class="margin-left-5"></span>
             <mat-icon *ngIf="disableInRowIfLoggedAdmin(element)" color="primary">person</mat-icon>
@@ -66,6 +68,7 @@
             <mat-label [translate]="'label.name'">Name</mat-label>
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
+            <span class="mobile-label" [translate]="'label.name'">name</span>
             <mat-label>{{element.lastName}} {{element.firstName}}</mat-label>
             <!--               <mat-label *ngIf="selectedLanguage!=='hu'">{{element.firstName}} {{element.lastName}}</mat-label>-->
             <span class="margin-left-5"></span>
@@ -76,6 +79,7 @@
             <mat-label [translate]="'label.role'">Name</mat-label>
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
+            <span class="mobile-label" [translate]="'label.role'">Role</span>
             <mat-label>{{element.role == 4 ? 'Birka(1)' : ''}}</mat-label>
             <mat-label>{{element.role == 6 ? 'Tucsok(2)' : ''}}</mat-label>
             <mat-label>{{element.role == 8 ? 'SuperBig(3)' : ''}}</mat-label>
@@ -86,9 +90,10 @@
         </ng-container>
         <ng-container matColumnDef="email">
           <mat-header-cell *matHeaderCellDef mat-sort-header>
-            <mat-label [translate]="'label.email'">Name</mat-label>
+            <mat-label [translate]="'label.email'">email</mat-label>
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
+            <span class="mobile-label" [translate]="'label.email'">email</span>
             <mat-label>{{element.email}}</mat-label>
             <span class="margin-left-5"></span>
           </mat-cell>
@@ -98,6 +103,7 @@
             <mat-label [translate]="'label.created'">Created</mat-label>
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
+            <span class="mobile-label" [translate]="'label.created'">created</span>
             <ct-display-date [date]="element.created"></ct-display-date>
             <span class="margin-left-5"></span>
           </mat-cell>
@@ -108,6 +114,7 @@
             <mat-label [translate]="'label.actions'">Actions</mat-label>
           </mat-header-cell>
           <mat-cell *matCellDef="let row">
+            <span class="mobile-label" [translate]="'label.actions'">Actions</span>
             <button mat-icon-button [disabled]="disableInRowIfLoggedAdmin(row)" [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row),
             'action-button' : !disableInRowIfLoggedAdmin(row)}" (click)="onEdit(row)"
               matTooltip="{{'action.edit' | translate }}" matTooltipPosition="above">

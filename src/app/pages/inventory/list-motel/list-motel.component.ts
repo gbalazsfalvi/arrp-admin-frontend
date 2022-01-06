@@ -83,7 +83,7 @@ export class ListMotelComponent extends BaseList<Inventory, InventoryState, Page
   }
   viewInventory(row: Inventory) {
     const dialogRef = this.dialog.open(ViewInvComponent, {
-      minWidth: '650px',
+      maxWidth: '650px',
       disableClose: true,
       data: row
     });
