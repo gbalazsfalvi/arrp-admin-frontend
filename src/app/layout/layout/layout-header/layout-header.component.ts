@@ -10,7 +10,7 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./layout-header.component.scss']
 })
 export class LayoutHeaderComponent extends BaseComponent implements OnInit {
-  email = 'ntomic@arenim.com';
+  email = 'asd';
   phone1 = '066/123456';
   phone2 = '066/123456';
   shortName = 'AR Admin';

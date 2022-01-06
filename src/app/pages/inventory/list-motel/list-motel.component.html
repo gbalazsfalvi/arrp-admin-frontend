@@ -29,7 +29,7 @@
                 <mat-label [translate]="'job.owner'">owner</mat-label>
             </mat-header-cell>
             <mat-cell *matCellDef="let element">
-                <span class="jow.owner" [translate]="'ID'">ID</span>
+                <span  class="mobile-label" [translate]="'ID'">ID</span>
                 <mat-label>{{element.owner}}</mat-label>
                 <span class="margin-left-5"></span>
             </mat-cell>
@@ -39,7 +39,7 @@
                 <mat-label [translate]="'label.name'">name</mat-label>
             </mat-header-cell>
             <mat-cell *matCellDef="let element">
-                <span class="jow.owner" [translate]="'label.name'">ID</span>
+                <span  class="mobile-label" [translate]="'label.name'">ID</span>
                 <mat-label><b>{{element.id}}</b></mat-label>
                 <span class="margin-left-5"></span>
             </mat-cell>
@@ -49,7 +49,7 @@
                 <mat-label [translate]="'label.lastUpdated'">lastUpdated</mat-label>
             </mat-header-cell>
             <mat-cell *matCellDef="let element">
-                <span class="jow.owner" [translate]="'label.lastUpdated'">ID</span>
+                <span class="mobile-label" [translate]="'label.lastUpdated'">ID</span>
                 <mat-label>
                     <ct-display-date [date]="element.lastUpdated"></ct-display-date>
                 </mat-label>
@@ -69,7 +69,7 @@
                   <mat-icon color="accent">edit</mat-icon>
     
                 </button>-->
-                <span class="jow.owner" [translate]="'label.actions'">ID</span>
+                <span class="mobile-label" [translate]="'label.actions'">ID</span>
 
                 <button mat-icon-button (click)="viewInventory(row)" matTooltip="{{'inventory.view' | translate }}"
                     matTooltipPosition="above">
