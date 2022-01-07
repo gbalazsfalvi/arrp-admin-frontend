@@ -73,6 +73,16 @@
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>
+                <ng-container matColumnDef="carname">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'car.name'">plate</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'car.name'">carname</span>
+                        <mat-label>{{element.carname}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
                 <ng-container matColumnDef="job">
                     <mat-header-cell *matHeaderCellDef>
                         <mat-label [translate]="'label.job.title'">job</mat-label>

@@ -26,5 +26,9 @@ export interface PageCarsSearch {
      * Description to any object with pattern, maximum length is 255. 
      */
     plate?: string;
+    /**
+     * Description to any object with pattern, maximum length is 255. 
+     */
+    carname?: string;
 }
 

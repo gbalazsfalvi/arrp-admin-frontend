@@ -147,6 +147,7 @@
 	"label.username": "Username",
 	"notification.ban.create.success":"User successfully banned",
 	"label.upload-in-progress": "Upload in progress. Please wait!",
+	"car.name":"Car name",
 	"label.year": "{{year}} year",
 	"label.quick-search": "Quick search",
 	"login.verification-code": "Verification code",

@@ -155,7 +155,7 @@
 	"notification.user.edit.success": "A felhasználó sikeresen módosítva",
 	"notification.user.edit.error": "Módosítás sikertelen",
 	"notification.ban.create.success":"Felhasználó sikeresen kitiltva",
-
+	"car.name":"Jármű neve",
 	"notification.admin.reset.error": "Hiba történt az adminisztrátor helyreállításkor.",
 	"notification.admin.reset.success": "Az adminisztrátor sikeresen visszaállt",
 	"notification.admin.unblock.error": "Hiba történt az adminisztrátor feloldásakor.",

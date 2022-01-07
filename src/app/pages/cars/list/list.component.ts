@@ -40,7 +40,7 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
   }
 
   initColumns(): string[] {
-    return ['select', 'owner', 'plate' ,'job' ,'actions'];
+    return ['select', 'owner', 'plate' ,'carname','job' ,'actions'];
   }
 
   initColumnsOnDevice(): string[] {
@@ -54,7 +54,7 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;
-
+    
     // this.onLangChange();
     this.loadDataSource();
   }
@@ -74,7 +74,6 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
   filterValueChange($event) {
     this.loadDataSource();
   }
-
   
   disableInRowIfLoggedAdmin(admin: Admin) {
 
@@ -91,6 +90,11 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
   }
   onDeleteRow(row: Car) {
     this.deleteCars([row]);
+  }
+  applyFilter(filterValue: string) {
+    filterValue = filterValue.trim(); // Remove whitespace
+    filterValue = filterValue.toLowerCase(); // Datasource defaults to lowercase matches
+    this.dataSource.filter = filterValue;
   }
   deleteCars(cars: Car[]) {
     const deleteTitle = this.translate.instant('car.delete.title');

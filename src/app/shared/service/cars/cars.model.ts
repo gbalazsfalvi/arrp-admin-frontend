@@ -8,6 +8,7 @@ export interface Car extends Identifiable<CarsState> {
   owner?: string;
   id?: string;
   job?: string;
+  carname?: string;
 }
 export function toCars(dtos: CarsDTO[]): Car[] {
   return dtos.map(dto => toCar(dto));
@@ -17,5 +18,6 @@ export function toCar(carDTO: CarsDTO): Car {
     owner: carDTO.owner,
     id: carDTO.plate,
     job: carDTO.job,
+    carname: carDTO.carname
   } as Car;
 }

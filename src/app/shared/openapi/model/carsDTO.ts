@@ -24,5 +24,9 @@ export interface CarsDTO {
      * Normal string name with numbers and mostly UTF-8 characters.
      */
     job?: string;
+    /**
+     * Description to any object with pattern, maximum length is 255. 
+     */
+    carname?: string;
 }
 
