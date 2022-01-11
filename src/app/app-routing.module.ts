@@ -19,6 +19,7 @@ const routes: Routes = [
       { path: 'cars', loadChildren: () => import('./pages/cars/cars.module').then(m => m.CarsModule) },
       { path: 'bank', loadChildren: () => import('./pages/bank/bank.module').then(m => m.BankModule) },
       { path: 'inventory', loadChildren: () => import('./pages/inventory/inventory.module').then(m => m.InventoryModule) },
+      { path: 'duty', loadChildren: () => import('./pages/duty/duty.module').then(m => m.DutyModule) },
 
       { path: '**', redirectTo: '/home' }
     ],
