@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../../common/datasource-template/akita/akita.service';
 import {  } from '../../common/remove-diacrictis';
-import { DutyControllerService, PageDutyResponse, PageDutySearch } from '../../openapi';
+import { CreateBanListRequest, CreateDutyRequest, DutyControllerService, GetAllDutyRequest, PageDutyResponse, PageDutySearch } from '../../openapi';
 import { LoaderService } from '../loader.service';
 import { DutyControllerWrapperService } from './duty-controller-wrapper.service';
 import { Duty, toDuty } from './duty.model';
@@ -78,5 +78,13 @@ export class DutyService extends BasePageableAkitaService<Duty, DutyState, PageD
     return this.query.getEntity(userId);
   }
 
+  getallDuty(request: GetAllDutyRequest) {
+    return this.controller.getAllDuty(request).pipe();
+  }
+
+  
+  create(request: CreateDutyRequest) {
+    return this.controller.createDuty(request).pipe();
+  }
 
 }

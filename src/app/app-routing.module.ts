@@ -5,6 +5,7 @@ import { LayoutComponent } from './layout/layout/layout.component';
 import { ProfileComponent } from './layout/profile/profile.component';
 import { AdminGuard } from './pages/admin/admin.guard';
 import { BanListGuard } from './pages/banlist/banlist.guard';
+import { DutyGuard } from './pages/duty/duty.guard';
 
 const routes: Routes = [
   { path: 'login', loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule) },
@@ -19,7 +20,7 @@ const routes: Routes = [
       { path: 'cars', loadChildren: () => import('./pages/cars/cars.module').then(m => m.CarsModule) },
       { path: 'bank', loadChildren: () => import('./pages/bank/bank.module').then(m => m.BankModule) },
       { path: 'inventory', loadChildren: () => import('./pages/inventory/inventory.module').then(m => m.InventoryModule) },
-      { path: 'duty', loadChildren: () => import('./pages/duty/duty.module').then(m => m.DutyModule) },
+      { path: 'duty', loadChildren: () => import('./pages/duty/duty.module').then(m => m.DutyModule), canActivate: [DutyGuard] },
 
       { path: '**', redirectTo: '/home' }
     ],

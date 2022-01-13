@@ -1,6 +1,6 @@
 <mat-form-field appearance="outline" class="width-100" [ngClass]="{'no-editable': !editable}">
   <mat-label [translate]="name">Date</mat-label>
-  <input matInput [matDatepicker]="datePicker" placeholder="{{name | translate}}" [formControl]="control" [min]="min"
+  <input matInput [matDatepicker]="datePicker" placeholder="{{name | translate}}" [formControl]="control" [min]="min" (change)="onSelectChange($event)"
     [max]="max" [required]="isRequired">
   <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
   <mat-datepicker #datePicker></mat-datepicker>

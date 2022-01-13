@@ -1,16 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
 import { BaseList } from 'src/app/shared/common/datasource-template/base-list';
-import { PageDutySearch, PageJobsSearch } from 'src/app/shared/openapi';
+import { PageDutySearch } from 'src/app/shared/openapi';
 import { Admin } from 'src/app/shared/service/admin/admin.model';
 import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
 import { Duty } from 'src/app/shared/service/duty/duty.model';
 import { DutyService } from 'src/app/shared/service/duty/duty.service';
 import { DutyState } from 'src/app/shared/service/duty/duty.store';
-import { Job } from 'src/app/shared/service/jobs/jobs.model';
-import { JobService } from 'src/app/shared/service/jobs/jobs.service';
 
 @Component({
   selector: 'app-list-all',

@@ -33,7 +33,6 @@ export class ViewInvComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(JSON.parse(this.data.data));
     this.allPlayersList = JSON.parse(this.data.data)
     this.dataSource.data = this.allPlayersList;
   }

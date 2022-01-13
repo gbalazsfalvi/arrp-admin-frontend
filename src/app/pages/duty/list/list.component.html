@@ -11,8 +11,8 @@
                   <span class="primary-color" [translate]="'label.statistics'"></span>
                 </ng-template>
                 <ng-template matTabContent>
-                  <app-list-all></app-list-all>
-                    <!-- <app-other-list></app-other-list> -->
+                  <app-statistics></app-statistics>
+                  <!-- <app-other-list></app-other-list> -->
                 </ng-template>
               </mat-tab>
               <mat-tab>
@@ -21,6 +21,7 @@
                   <span class="primary-color" [translate]="'label.all'"></span>
                 </ng-template>
                 <ng-template matTabContent>
+                  <app-list-all></app-list-all>
                    <!--  <app-list-trunks></app-list-trunks> -->
                 </ng-template>
               </mat-tab>
@@ -30,6 +31,7 @@
                   <span class="primary-color" [translate]="'label.modify'"></span>
                 </ng-template>
                 <ng-template matTabContent>
+                  <app-create></app-create>
                  <!-- <app-list-motel></app-list-motel> -->
                 </ng-template>
               </mat-tab>

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { BaseField } from '../base-field';
 
 @Component({
@@ -13,6 +13,8 @@ export class CtDateComponent extends BaseField {
   @Input() min: Date;
   @Input() max: Date;
   @Input() icon;
+  @Output() changeFunction = new EventEmitter<any>();
+
 
   constructor(
   ) {
@@ -20,6 +22,9 @@ export class CtDateComponent extends BaseField {
   }
 
   init() {
+  }
+  onSelectChange($event) {
+    this.changeFunction.emit($event);
   }
 
 }

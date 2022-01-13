@@ -4,6 +4,7 @@
 	"action.cancel": "Mégsem",
 	"action.change-password": "Jelszó módosítása",
 	"label.modify":"Módosítás",
+	"notification.duty.create.success":"Duty sikeresen létrehozva",
 	"action.close": "Bezár",
 	"action.delete": "Töröl",
 	"action.edit": "Szerkesztés",
