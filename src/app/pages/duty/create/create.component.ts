@@ -27,7 +27,7 @@ export class CreateComponent extends BaseComponent implements OnInit {
   });
 
   sources: string[] = [];
-  statData: import("e:/artest/translator-client/src/app/shared/openapi/index").DutyStatDTO[];
+  statData;
 
   constructor(
     private router: Router,
