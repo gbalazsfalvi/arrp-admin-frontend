@@ -415,9 +415,9 @@ export class AdminControllerService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public resetAdminValidity(resetAdminPasswordRequest?: ResetAdminPasswordRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<ResponseBase>;
-    public resetAdminValidity(resetAdminPasswordRequest?: ResetAdminPasswordRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpResponse<ResponseBase>>;
-    public resetAdminValidity(resetAdminPasswordRequest?: ResetAdminPasswordRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpEvent<ResponseBase>>;
+    public resetAdminValidity(resetAdminPasswordRequest?: ResetAdminPasswordRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<CreateAdminResponse>;
+    public resetAdminValidity(resetAdminPasswordRequest?: ResetAdminPasswordRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpResponse<CreateAdminResponse>>;
+    public resetAdminValidity(resetAdminPasswordRequest?: ResetAdminPasswordRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpEvent<CreateAdminResponse>>;
     public resetAdminValidity(resetAdminPasswordRequest?: ResetAdminPasswordRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json'}): Observable<any> {
 
         let headers = this.defaultHeaders;
@@ -449,7 +449,7 @@ export class AdminControllerService {
             responseType = 'text';
         }
 
-        return this.httpClient.post<ResponseBase>(`${this.configuration.basePath}/admin/reset-password`,
+        return this.httpClient.post<CreateAdminResponse>(`${this.configuration.basePath}/admin/reset-password`,
             resetAdminPasswordRequest,
             {
                 responseType: <any>responseType,

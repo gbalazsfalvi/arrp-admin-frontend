@@ -121,6 +121,8 @@ export * from './projectDetailsValueDTO';
 export * from './projectVersionExportRequest';
 export * from './resetAdminPasswordRequest';
 export * from './responseBase';
+export * from './setMoneyRequest';
+export * from './setMoneyResponse';
 export * from './sortOrder';
 export * from './statisticsRequest';
 export * from './statisticsResponse';

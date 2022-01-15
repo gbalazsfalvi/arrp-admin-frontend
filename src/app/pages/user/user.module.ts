@@ -6,6 +6,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { UserRoutingModule } from './user-routing.module';
 import { ModifyComponent } from './modify/modify.component';
 import { ConfirmBanComponent } from './confirm-ban/confirm-ban.component';
+import { ConfirmSetmoneyComponent } from './confirm-setmoney/confirm-setmoney.component';
 
 
 
@@ -13,7 +14,8 @@ import { ConfirmBanComponent } from './confirm-ban/confirm-ban.component';
   declarations: [
     ListComponent,
     ModifyComponent,
-    ConfirmBanComponent
+    ConfirmBanComponent,
+    ConfirmSetmoneyComponent
   ],
   imports: [
     SharedModule,

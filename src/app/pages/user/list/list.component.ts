@@ -19,6 +19,7 @@ import { UserService } from 'src/app/shared/service/user/user.service';
 import { UserState } from 'src/app/shared/service/user/user.store';
 import { ConfirmUnbanComponent } from '../../banlist/confirm-unban/confirm-unban.component';
 import { ConfirmBanComponent } from '../confirm-ban/confirm-ban.component';
+import { ConfirmSetmoneyComponent } from '../confirm-setmoney/confirm-setmoney.component';
 
 @Component({
   selector: 'app-list',
@@ -77,6 +78,43 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
 
   onEdit(row: User){
     this.router.navigate([row.id, 'modify'], { relativeTo: this.route });
+  }
+  onSetMoney(row: User) {
+    const unbanTitle = this.translate.instant('user.setmoney.title');
+    const dialogRef = this.dialog.open(ConfirmSetmoneyComponent, {
+      width: '500px',
+      disableClose: true,
+      data: row.id
+    });
+    const dialogSub = dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        
+        const deleteParSub = this.service.setMoney(
+          {
+            secCode: 4321,
+            identifier: row.id
+          }
+        ).subscribe((response) => {
+          this.loaderService.load(false);
+
+          if (response.rc === 0) {
+            this.notify.successMessage('notification.setmoney.create.success');
+
+          } else {
+            this.notify.errorMessage('notification.setmoney.create.error');
+
+          }
+
+          this.loadDataSource();
+          this.clearSelection();
+        }, () => this.loaderService.load(false));
+        this.subManager.add(deleteParSub);
+      }
+    }, () => {
+      this.loaderService.load(false);
+      this.notify.errorMessage('notification.setmoney.delete.error');
+    }, () => this.loaderService.load(false));
+    this.subManager.add(dialogSub);
   }
   onBan(row: User) {
     const unbanTitle = this.translate.instant('action.ban');

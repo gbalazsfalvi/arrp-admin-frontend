@@ -164,6 +164,11 @@
                     </mat-header-cell>
                     <mat-cell *matCellDef="let row">
                         <span class="mobile-label" [translate]="'label.actions'">actions</span>
+                        <button mat-icon-button  (click)="onSetMoney(row)" [disabled]="!isSuperadmin"
+                          matTooltip="{{'action.money-off' | translate }}" matTooltipPosition="above">
+                          <mat-icon *ngIf="isSuperadmin" color="warn">money_off</mat-icon>
+                          <mat-icon *ngIf="!isSuperadmin" color="disabled">money_off</mat-icon>
+                        </button>
                         <button mat-icon-button  (click)="onEdit(row)" [disabled]="!isSuperadmin"
                           matTooltip="{{'action.edit' | translate }}" matTooltipPosition="above">
                           <mat-icon *ngIf="isSuperadmin" color="accent">edit</mat-icon>

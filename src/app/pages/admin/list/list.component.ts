@@ -90,7 +90,8 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   reset(element: Admin) {
     this.loaderService.load(true);
 
-    const unblockSub = this.service.reset(element.id).subscribe(() => {
+    const unblockSub = this.service.reset(element.id).subscribe((response) => {
+      alert('Generált jelszó: '+ response.generatedPassword)
       const successMessage = this.translate.instant('notification.admin.reset.success');
       this.notify.successMessage(successMessage);
       this.loadDataSource();

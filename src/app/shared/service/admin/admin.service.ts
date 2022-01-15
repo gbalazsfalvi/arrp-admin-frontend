@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import {
-  AdminControllerService, ChangeExpiredPasswordRequest, CreateAdminRequest, DeleteAdminsResponse,
+  AdminControllerService, ChangeExpiredPasswordRequest, CreateAdminRequest, CreateAdminResponse, DeleteAdminsResponse,
   ModifyAdminRequest, PageAdminSearch,
   PageAdminsResponse,
   ResetAdminPasswordRequest,
@@ -87,7 +87,7 @@ export class AdminService extends BasePageableAkitaService<Admin, AdminState, Pa
       })
     );
   }
-  reset(id: number): Observable<ResponseBase> {
+  reset(id: number): Observable<CreateAdminResponse> {
     return this.controller.resetAdminValidity({ id }).pipe();
   }
   getAll(): Admin[] {

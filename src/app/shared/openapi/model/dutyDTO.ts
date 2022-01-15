@@ -16,9 +16,6 @@ export interface DutyDTO {
      * Description to any object with pattern, maximum length is 255. 
      */
     identifier?: string;
-    /**
-     * Description to any object with pattern, maximum length is 255. 
-     */
     name?: string;
     /**
      * Date time type.
