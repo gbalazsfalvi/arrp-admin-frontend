@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { DutyStatDTO } from 'src/app/shared/openapi';
 import { DutyService } from 'src/app/shared/service/duty/duty.service';
@@ -11,7 +11,7 @@ import { from } from 'rxjs';
   templateUrl: './statistics.component.html',
   styleUrls: ['./statistics.component.scss']
 })
-export class StatisticsComponent implements OnInit {
+export class StatisticsComponent implements OnInit, OnChanges {
   adminForm: FormControl = new FormControl();
   fromDateForm: FormControl = new FormControl();
   toDateForm: FormControl = new FormControl();
@@ -41,6 +41,9 @@ export class StatisticsComponent implements OnInit {
   showLabels = true;
   simpleChart: ChartDatas[] = [];
   constructor(private service: DutyService, public datepipe: DatePipe) { }
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log(changes);
+  }
   statData: DutyStatDTO[] = [];
   adminList = [];
   sumAll = 0;
@@ -72,51 +75,73 @@ export class StatisticsComponent implements OnInit {
       this.loadStatData();
 
     });
+    this.fromDateForm.valueChanges.subscribe(() => {
+      this.loadStatData();
+    });
+    this.toDateForm.valueChanges.subscribe(() => {
+      this.loadStatData();
+    });
   }
-  formatDataLabel(value )
-  {
-    if(value === 0){
+  formatDataLabel(value) {
+    if (value === 0) {
       return ''
     }
     return value + ' perc (' + (value / 60).toFixed(2) + ' óra)';
   }
-  loadStatData() {    
+  loadStatData() {
     this.simpleChart = []
     this.sumMax = 0;
     this.sumAll = 0;
     this.sumAvg = 0;
     const sumAvgList = []
-    let toDate = this.toDateForm.value as Date;
     const ogFromDate = this.fromDateForm.value as Date;
+    let toDate = this.toDateForm.value as Date;
     let latest_date = this.datepipe.transform(toDate, 'yyyy-MM-dd');
+    console.log('first LATEST_DATE ' + latest_date);
 
     this.statData.forEach(element => {
-      if (ogFromDate < moment.utc(toDate).subtract(1, 'day').toDate() && latest_date != this.datepipe.transform(element.date, 'yyyy-MM-dd')) {
-        toDate = moment.utc(toDate).subtract(1, 'day').toDate();
-      }
-      latest_date = this.datepipe.transform(toDate, 'yyyy-MM-dd');
-      const simpleData: ChartDatas = {
-        name: latest_date,
-        value: element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0
-      }
-      this.sumAll = this.sumAll + (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0);
-      if (this.sumMax < (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0)) {
-        this.sumMax = element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0;
-      }
-      if(element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date){
+      if (moment.utc(element.date) >= moment.utc(toDate).add(1, 'day')) {
+        // skip
 
-        sumAvgList.push((element.minutes))
+      } else {
+        console.log(latest_date != this.datepipe.transform(element.date, 'yyyy-MM-dd'));
+        console.log('a ' +latest_date);
+        console.log('b '+this.datepipe.transform(element.date, 'yyyy-MM-dd'));
+        
+        
+        if (ogFromDate < moment.utc(toDate).subtract(1, 'day').toDate() && latest_date != this.datepipe.transform(element.date, 'yyyy-MM-dd')) {
+          toDate = moment.utc(toDate).subtract(1, 'day').toDate();
+        }
+        latest_date = this.datepipe.transform(toDate, 'yyyy-MM-dd');
+        const simpleData: ChartDatas = {
+          name: latest_date,
+          value: element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0
+        }
+        this.sumAll = this.sumAll + (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0);
+        if (this.sumMax < (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0)) {
+          this.sumMax = element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0;
+        }
+        console.log('form: ' + this.datepipe.transform(element.date, 'yyyy-MM-dd'));
+        console.log('latest_date: ' + latest_date);
+
+
+        if (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date) {
+          console.log('alma');
+
+          sumAvgList.push((element.minutes))
+        }
+        this.simpleChart.push(simpleData)
       }
-      this.simpleChart.push(simpleData)
+
     });
     var total = 0;
     for (var i = 0; i < sumAvgList.length; i++) {
       total += sumAvgList[i];
     }
     var avg = total / sumAvgList.length;
-    
-    
-    
+
+
+
   }
 
   onAdminChange() {
