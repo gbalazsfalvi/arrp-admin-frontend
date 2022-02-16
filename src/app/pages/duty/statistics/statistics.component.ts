@@ -42,7 +42,6 @@ export class StatisticsComponent implements OnInit, OnChanges {
   simpleChart: ChartDatas[] = [];
   constructor(private service: DutyService, public datepipe: DatePipe) { }
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(changes);
   }
   statData: DutyStatDTO[] = [];
   adminList = [];
@@ -104,11 +103,8 @@ export class StatisticsComponent implements OnInit, OnChanges {
         // skip
 
       } else {
-        console.log(latest_date != this.datepipe.transform(element.date, 'yyyy-MM-dd'));
-        console.log('a ' +latest_date);
-        console.log('b '+this.datepipe.transform(element.date, 'yyyy-MM-dd'));
-        
-        
+
+
         if (ogFromDate < moment.utc(toDate).subtract(1, 'day').toDate() && latest_date != this.datepipe.transform(element.date, 'yyyy-MM-dd')) {
           toDate = moment.utc(toDate).subtract(1, 'day').toDate();
         }
@@ -121,12 +117,7 @@ export class StatisticsComponent implements OnInit, OnChanges {
         if (this.sumMax < (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0)) {
           this.sumMax = element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0;
         }
-        console.log('form: ' + this.datepipe.transform(element.date, 'yyyy-MM-dd'));
-        console.log('latest_date: ' + latest_date);
-
-
         if (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date) {
-          console.log('alma');
 
           sumAvgList.push((element.minutes))
         }
@@ -139,6 +130,11 @@ export class StatisticsComponent implements OnInit, OnChanges {
       total += sumAvgList[i];
     }
     var avg = total / sumAvgList.length;
+    this.simpleChart.forEach((element, index) => {
+      if (element.value === 0) {
+        this.simpleChart.splice(index, 1);
+      }
+    });
 
 
 
