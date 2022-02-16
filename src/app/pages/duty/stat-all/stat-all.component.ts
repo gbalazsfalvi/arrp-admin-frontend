@@ -126,8 +126,8 @@ export class StatAllComponent implements OnInit {
     });
   }
 
-  viewStatistics() {
-    const result = this.statData.filter(a => (moment.utc(Date.parse(a.date.toString())).toDate()) >= this.fromStatAllForm.value && (moment.utc(Date.parse(a.date.toString())).toDate()) <= this.toStatAllForm.value)
+  viewStatistics() {    
+    const result = this.statData.filter(a => (moment.utc(Date.parse(a.date.toString())).toDate()) >= this.fromStatAllForm.value && (moment.utc(Date.parse(a.date.toString())).toDate()) <= moment.utc(this.toStatAllForm.value).add(1, 'day').toDate())
     const finalList = []
     result.forEach(element => {
       finalList[element.identifier] = finalList[element.identifier] ? { name: element.name, count: finalList[element.identifier].count + element.minutes } : { name: element.name, count: element.minutes }
