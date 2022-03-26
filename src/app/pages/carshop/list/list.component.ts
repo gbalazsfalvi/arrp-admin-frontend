@@ -1,20 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { BaseList } from 'src/app/shared/common/datasource-template/base-list';
-import { PageCarShopSearch, PageCarsSearch } from 'src/app/shared/openapi';
+import { PageCarShopSearch } from 'src/app/shared/openapi';
 import { Admin } from 'src/app/shared/service/admin/admin.model';
 import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
-import { Car } from 'src/app/shared/service/cars/cars.model';
-import { CarService } from 'src/app/shared/service/cars/cars.service';
-import { CarsState } from 'src/app/shared/service/cars/cars.store';
 import { CarShop } from 'src/app/shared/service/carshop/carshop.model';
 import { CarShopService } from 'src/app/shared/service/carshop/carshop.service';
 import { CarShopState } from 'src/app/shared/service/carshop/carShop.store';
-import { LoaderService } from 'src/app/shared/service/loader.service';
-import { NotificationService } from 'src/app/shared/service/notification.service';
 
 @Component({
   selector: 'app-list',
@@ -32,9 +27,6 @@ export class ListComponent extends BaseList<CarShop, CarShopState, PageCarShopSe
     private dialog: MatDialog,
     private router: Router,
 
-    private notify: NotificationService,
-    private loaderService: LoaderService,
-    private route: ActivatedRoute,
     public profileService: AdminProfileService,
     private translate: TranslateService) {
     super(service, router);
