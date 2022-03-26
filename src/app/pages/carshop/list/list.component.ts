@@ -9,7 +9,7 @@ import { Admin } from 'src/app/shared/service/admin/admin.model';
 import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
 import { CarShop } from 'src/app/shared/service/carshop/carshop.model';
 import { CarShopService } from 'src/app/shared/service/carshop/carshop.service';
-import { CarShopState } from 'src/app/shared/service/carshop/carShop.store';
+import { CarShopState } from 'src/app/shared/service/carshop/carshop.store';
 
 @Component({
   selector: 'app-list',

@@ -1,7 +1,6 @@
 import { Identifiable } from "../../common/base-entity";
 import { CarShopDTO } from "../../openapi";
-import { Car } from "../cars/cars.model";
-import { CarShopState } from "./carShop.store";
+import { CarShopState } from "./carshop.store";
 
 
 
