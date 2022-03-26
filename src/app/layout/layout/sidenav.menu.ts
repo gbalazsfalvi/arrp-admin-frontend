@@ -54,6 +54,12 @@ export const SIDE_NAV_MENU: NavItem[] = [
     route: '/cars'
   },
   {
+    displayName: 'menu.admin-management.carshop',
+    fontAwesome: true,
+    iconName: 'fa-car-side',
+    route: '/car-shop'
+  },
+  {
     displayName: 'menu.admin-management.bank',
     fontAwesome: true,
     iconName: 'fa-piggy-bank',
@@ -65,6 +71,7 @@ export const SIDE_NAV_MENU: NavItem[] = [
     iconName: 'fa-box-open',
     route: '/inventory',
   },
+  
   {
     displayName: 'menu.admin-management.duty',
     fontAwesome: true,

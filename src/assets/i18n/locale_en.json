@@ -44,6 +44,7 @@
 	"bank.senderId": "Sender ID",
 	"label.fractions":"Fraction",
 	"action.money-off":"Set money to zero",
+	"menu.admin-management.carshop":"Car shop",
 	"label.trunk":"Trunk",
 	"notification.setmoney.create.success":"Money set to zero successfully",
 	"notification.setmoney.create.error":"An error occurred",

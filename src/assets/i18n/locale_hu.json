@@ -26,6 +26,7 @@
 	"notification.setmoney.create.success":"Pénz sikeresen lenullázva",
 	"notification.setmoney.create.error":"Hiba történt",
 	"action.money-off":"Pénz nullázása",
+	"menu.admin-management.carshop":"Jármű szalon",
 	"label.motel": "Motel",
 	"action.reset": "Helyreállítás",
 	"action.save": "Mentés",
