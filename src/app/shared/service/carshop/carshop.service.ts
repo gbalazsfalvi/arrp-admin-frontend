@@ -7,10 +7,10 @@ import { } from '../../common/remove-diacrictis';
 import { CarshopControllerService, DeleteCarsRequest, PageCarShopSearch, PageCarsResponse, PageCarsSearch } from '../../openapi';
 
 import { LoaderService } from '../loader.service';
-import { CarShopControllerWrapperService } from './carShop-controller-wrapper.service';
+import { CarShopControllerWrapperService } from './carshop-controller-wrapper.service';
 import { CarShop, toCarShop } from './carshop.model';
 import { CarShopQuery } from './carshop.query';
-import { CarShopState, CarShopStore } from './carShop.store';
+import { CarShopState, CarShopStore } from './carshop.store';
 
 
 @Injectable({ providedIn: 'root' })
