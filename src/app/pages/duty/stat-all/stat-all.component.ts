@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import * as moment from 'moment';
@@ -13,7 +13,7 @@ import { ViewExtendedStatComponent } from '../view-extended-stat/view-extended-s
   templateUrl: './stat-all.component.html',
   styleUrls: ['./stat-all.component.scss']
 })
-export class StatAllComponent implements OnInit {
+export class StatAllComponent implements OnInit, OnChanges {
   @Input() statData: DutyStatDTO[] = [];
   adminForm: FormControl = new FormControl();
   adminList = [];
@@ -43,6 +43,22 @@ export class StatAllComponent implements OnInit {
   constructor(private service: DutyService, public datepipe: DatePipe, private dialog: MatDialog,
   ) {
   }
+  ngOnChanges(changes: SimpleChanges): void {
+    this.statData.sort((a, b) => {
+      return <any>new Date(b.date) - <any>new Date(a.date);
+    });
+    const tempIds = []
+    console.log(this.statData);
+
+    this.statData.forEach(element => {
+      if (!tempIds.includes(element.identifier)) {
+        tempIds.push(element.identifier)
+        this.adminList.push({ value: element.identifier, name: element.name });
+        this.adminForm.setValue(this.adminList[0]);
+      }
+    });
+    this.loadStatData();
+  }
 
   ngOnInit(): void {
     const date = new Date();
@@ -57,30 +73,17 @@ export class StatAllComponent implements OnInit {
     this.toDateForm.setValue(date);
     this.toStatAllForm.setValue(date);
 
-    this.service.getallDuty({ secCode: 1234 }).subscribe(a => {
-      this.statData = a.data;
-      this.statData.sort((a, b) => {
-        return <any>new Date(b.date) - <any>new Date(a.date);
-      });
-      const tempIds = []
-      console.log(this.statData);
 
-      this.statData.forEach(element => {
-        if (!tempIds.includes(element.identifier)) {
-          tempIds.push(element.identifier)
-          this.adminList.push({ value: element.identifier, name: element.name });
-          this.adminForm.setValue(this.adminList[0]);
-        }
-      });
-      this.loadStatData();
 
-    });
+
+
+
   }
-  select7(){
+  select7() {
     const day2 = moment.utc(new Date()).subtract(7, 'days').toDate();
     this.fromStatAllForm.setValue(day2);
   }
-  select30(){
+  select30() {
     const day2 = moment.utc(new Date()).subtract(30, 'days').toDate();
     this.fromStatAllForm.setValue(day2);
   }
@@ -88,9 +91,8 @@ export class StatAllComponent implements OnInit {
     this.loadStatData();
 
   }
-  formatDataLabel(value )
-  {
-    if(value === 0){
+  formatDataLabel(value) {
+    if (value === 0) {
       return ''
     }
     return value + ' perc (' + (value / 60).toFixed(2) + ' óra)';
@@ -126,7 +128,7 @@ export class StatAllComponent implements OnInit {
     });
   }
 
-  viewStatistics() {    
+  viewStatistics() {
     const result = this.statData.filter(a => (moment.utc(Date.parse(a.date.toString())).toDate()) >= this.fromStatAllForm.value && (moment.utc(Date.parse(a.date.toString())).toDate()) <= moment.utc(this.toStatAllForm.value).add(1, 'day').toDate())
     const finalList = []
     result.forEach(element => {
