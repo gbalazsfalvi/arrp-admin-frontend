@@ -19,7 +19,6 @@ export class EditSalaryComponent implements OnInit {
 
   ngOnInit(): void {
     this.salaryFormGroup.get('salary').setValue(this.data.salary);
-    console.log(this.salaryFormGroup.get('salary').value);
     
   }
 }

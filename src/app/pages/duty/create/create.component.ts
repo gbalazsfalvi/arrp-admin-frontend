@@ -71,7 +71,6 @@ export class CreateComponent extends BaseComponent implements OnInit {
 
 
   onSave() {
-    console.log(this.banListFormGroup.get('name').value);
 
     const request: CreateDutyRequest = {
       duty: {

@@ -48,7 +48,6 @@ export class StatAllComponent implements OnInit, OnChanges {
       return <any>new Date(b.date) - <any>new Date(a.date);
     });
     const tempIds = []
-    console.log(this.statData);
 
     this.statData.forEach(element => {
       if (!tempIds.includes(element.identifier)) {

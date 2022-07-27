@@ -18,7 +18,6 @@ export class ChangePlateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.data);
     
     this.plateFormGroup.get('plate').setValue(this.data.id);
     

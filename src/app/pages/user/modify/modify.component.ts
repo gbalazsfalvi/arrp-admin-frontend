@@ -79,7 +79,6 @@ export class ModifyComponent extends BaseComponent implements OnInit {
   }
 
   private updateForm() {
-    console.log(this.user);
     
     this.userFormGroup.get('id').setValue(this.user.id);
     const foundSex = this.sexList.find(g => g.value === this.user.sex);

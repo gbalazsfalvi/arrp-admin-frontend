@@ -96,7 +96,6 @@ export class StatisticsComponent implements OnInit, OnChanges {
     const ogFromDate = this.fromDateForm.value as Date;
     let toDate = this.toDateForm.value as Date;
     let latest_date = this.datepipe.transform(toDate, 'yyyy-MM-dd');
-    console.log('first LATEST_DATE ' + latest_date);
 
     this.statData.forEach(element => {
       if (moment.utc(element.date) >= moment.utc(toDate).add(1, 'day')) {
