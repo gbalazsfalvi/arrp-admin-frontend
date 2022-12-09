@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../../common/datasource-template/akita/akita.service';
 import { removeDiacritics } from '../../common/remove-diacrictis';
-import { PageUserSearch, UserControllerService, PageUsersResponse, ModifyUserRequest, SetMoneyRequest } from '../../openapi';
+import { PageUserSearch, UserControllerService, PageUsersResponse, ModifyUserRequest, SetMoneyRequest, TotalStatRequest, TotalStatResponse, GetMoneyStatsRequest, GetMoneyStatsResponse } from '../../openapi';
 import { StatisticsRequest } from '../../openapi/model/statisticsRequest';
 import { sha1Hash } from '../auth/auth.service';
 import { LoaderService } from '../loader.service';
@@ -84,6 +84,21 @@ export class UserService extends BasePageableAkitaService<User, UserState, PageU
     return this.controller.modifyUser(request).pipe();
   }
 
+  getTotalStats(entity: TotalStatRequest): Observable<TotalStatResponse> {
+    return this.controller.getTotalStats(entity).pipe(
+      map((response: TotalStatResponse) => {
+        return response;
+      })
+    );
+  }
+  getMoneyStats(entity: GetMoneyStatsRequest): Observable<GetMoneyStatsResponse> {
+    return this.controller.getMoneyStats(entity).pipe(
+      map((response: TotalStatResponse) => {
+        return response;
+      })
+    );
+  }
+
   setMoney(request: SetMoneyRequest) {
     return this.controller.setMoney(request).pipe();
   }
@@ -92,5 +107,5 @@ export class UserService extends BasePageableAkitaService<User, UserState, PageU
     return this.controller.getStatistics({}).pipe();
   }
 
- 
+
 }

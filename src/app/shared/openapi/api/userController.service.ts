@@ -19,6 +19,8 @@ import { Observable }                                        from 'rxjs';
 
 import { DeleteUserRequest } from '../model/models';
 import { DeleteUserResponse } from '../model/models';
+import { GetMoneyStatsRequest } from '../model/models';
+import { GetMoneyStatsResponse } from '../model/models';
 import { ModifyUserRequest } from '../model/models';
 import { ModifyUserResponse } from '../model/models';
 import { PageUsersRequest } from '../model/models';
@@ -27,6 +29,8 @@ import { SetMoneyRequest } from '../model/models';
 import { SetMoneyResponse } from '../model/models';
 import { StatisticsRequest } from '../model/models';
 import { StatisticsResponse } from '../model/models';
+import { TotalStatRequest } from '../model/models';
+import { TotalStatResponse } from '../model/models';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -147,6 +151,58 @@ export class UserControllerService {
     }
 
     /**
+     * Money live statistics
+     * @param getMoneyStatsRequest 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getMoneyStats(getMoneyStatsRequest?: GetMoneyStatsRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<GetMoneyStatsResponse>;
+    public getMoneyStats(getMoneyStatsRequest?: GetMoneyStatsRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpResponse<GetMoneyStatsResponse>>;
+    public getMoneyStats(getMoneyStatsRequest?: GetMoneyStatsRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpEvent<GetMoneyStatsResponse>>;
+    public getMoneyStats(getMoneyStatsRequest?: GetMoneyStatsRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json'}): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        let httpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+        if (httpHeaderAcceptSelected === undefined) {
+            // to determine the Accept header
+            const httpHeaderAccepts: string[] = [
+                'application/json'
+            ];
+            httpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        }
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType: 'text' | 'json' = 'json';
+        if(httpHeaderAcceptSelected && httpHeaderAcceptSelected.startsWith('text')) {
+            responseType = 'text';
+        }
+
+        return this.httpClient.post<GetMoneyStatsResponse>(`${this.configuration.basePath}/user/money-live-stat`,
+            getMoneyStatsRequest,
+            {
+                responseType: <any>responseType,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * User statistics
      * @param statisticsRequest 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -188,6 +244,58 @@ export class UserControllerService {
 
         return this.httpClient.post<StatisticsResponse>(`${this.configuration.basePath}/user/statistics`,
             statisticsRequest,
+            {
+                responseType: <any>responseType,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Total statistics
+     * @param totalStatRequest 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getTotalStats(totalStatRequest?: TotalStatRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<TotalStatResponse>;
+    public getTotalStats(totalStatRequest?: TotalStatRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpResponse<TotalStatResponse>>;
+    public getTotalStats(totalStatRequest?: TotalStatRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpEvent<TotalStatResponse>>;
+    public getTotalStats(totalStatRequest?: TotalStatRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json'}): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        let httpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+        if (httpHeaderAcceptSelected === undefined) {
+            // to determine the Accept header
+            const httpHeaderAccepts: string[] = [
+                'application/json'
+            ];
+            httpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        }
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType: 'text' | 'json' = 'json';
+        if(httpHeaderAcceptSelected && httpHeaderAcceptSelected.startsWith('text')) {
+            responseType = 'text';
+        }
+
+        return this.httpClient.post<TotalStatResponse>(`${this.configuration.basePath}/user/total-stat`,
+            totalStatRequest,
             {
                 responseType: <any>responseType,
                 withCredentials: this.configuration.withCredentials,

@@ -200,7 +200,7 @@ export const THEMES = {
   deepOcean: {
     primary: '#009999',
     'primary-active': '#004d4d',
-    'primary-light': '#00ffff',
+    'primary-light': '#548f8f',
     'primary-disabled': '#999999',
     'primary-foreground': '#ffffff',
     secondary: '#444c52',

@@ -7,9 +7,10 @@
       <div class="table-toolbar width-100">
         <button mat-raised-button color="primary" (click)="onCreate()" class="margin-right-10" [disabled]="!isVeryBig">
           <mat-icon>add</mat-icon>
-          <mat-label [translate]="'action.new'" >New</mat-label>
+          <mat-label [translate]="'action.new'">New</mat-label>
         </button>
-        <button mat-raised-button color="warn" [disabled]="!hasValue() || disableIfLoggedAdmin() || !isVeryBig" (click)="onDelete()" >
+        <button mat-raised-button color="warn" [disabled]="!hasValue() || disableIfLoggedAdmin() || !isVeryBig"
+          (click)="onDelete()">
           <mat-icon>delete</mat-icon>
           <mat-label [translate]="'action.delete'">Delete</mat-label>
           <ng-container *ngIf="getLengthOfSelected() > 1"> ({{ getLengthOfSelected() }})</ng-container>
@@ -25,7 +26,7 @@
   <ct-page-footer>
     <div class="example-container mat-elevation-z8">
 
-      <mat-table [dataSource]="dataSource.data" [class.isMobile]="isMobile" matSort>
+      <mat-table [dataSource]="dataSource.data" matSort>
         <!-- Checkbox Column default -->
         <ng-container matColumnDef="select">
           <mat-header-cell *matHeaderCellDef>
@@ -50,7 +51,7 @@
             <span class="margin-left-5"></span>
           </mat-cell>
         </ng-container>
-        
+
         <ng-container matColumnDef="username">
           <mat-header-cell *matHeaderCellDef mat-sort-header>
             <mat-label [translate]="'label.username'">Username</mat-label>
@@ -62,7 +63,7 @@
             <mat-icon *ngIf="disableInRowIfLoggedAdmin(element)" color="primary">person</mat-icon>
           </mat-cell>
         </ng-container>
-        
+
         <ng-container matColumnDef="fullName">
           <mat-header-cell *matHeaderCellDef mat-sort-header>
             <mat-label [translate]="'label.name'">Name</mat-label>

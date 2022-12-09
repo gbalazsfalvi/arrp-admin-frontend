@@ -14,6 +14,13 @@ export const SIDE_NAV_MENU: NavItem[] = [
     iconName: 'home',
     route: '/home'
   },
+  {
+    displayName: 'Statisztika',
+    fontAwesome: true,
+    iconName: 'fa-chart-bar',
+    route: '/statistics',
+    role: 10,
+  },
   /* {
     displayName: 'menu.search-properties',
     fontAwesome: true,

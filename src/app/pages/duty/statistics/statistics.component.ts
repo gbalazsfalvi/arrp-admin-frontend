@@ -5,6 +5,7 @@ import { DutyService } from 'src/app/shared/service/duty/duty.service';
 import { DatePipe } from '@angular/common'
 import * as moment from 'moment';
 import { from } from 'rxjs';
+import { LoaderService } from 'src/app/shared/service/loader.service';
 
 @Component({
   selector: 'app-statistics',
@@ -40,7 +41,7 @@ export class StatisticsComponent implements OnInit, OnChanges {
   //pie
   showLabels = true;
   simpleChart: ChartDatas[] = [];
-  constructor(private service: DutyService, public datepipe: DatePipe) { }
+  constructor(private service: DutyService, public datepipe: DatePipe, private loader: LoaderService) { }
   ngOnChanges(changes: SimpleChanges): void {
   }
   statData: DutyStatDTO[] = [];
@@ -58,8 +59,10 @@ export class StatisticsComponent implements OnInit, OnChanges {
     this.fromDateForm.setValue(day);
 
     this.toDateForm.setValue(date);
+    this.loader.load(true);
     this.service.getallDuty({ secCode: 1234 }).subscribe(a => {
       this.statData = a.data;
+      this.loader.load(false);
       this.statData.sort((a, b) => {
         return <any>new Date(b.date) - <any>new Date(a.date);
       });
