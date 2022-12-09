@@ -8,6 +8,8 @@ import { PieChartComponent } from './pie-chart/pie-chart.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { MoneyStatsComponent } from './money-stats/money-stats.component';
 import { BankStatsComponent } from './bank-stats/bank-stats.component';
+import { OnlineStatsComponent } from './online-stats/online-stats.component';
+import { UserAmountStatsComponent } from './user-amount-stats/user-amount-stats.component';
 
 
 
@@ -16,7 +18,9 @@ import { BankStatsComponent } from './bank-stats/bank-stats.component';
     StatBaseComponent,
     PieChartComponent,
     MoneyStatsComponent,
-    BankStatsComponent
+    BankStatsComponent,
+    OnlineStatsComponent,
+    UserAmountStatsComponent
   ],
   imports: [
     SharedModule,

@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../../common/datasource-template/akita/akita.service';
 import { removeDiacritics } from '../../common/remove-diacrictis';
-import { PageUserSearch, UserControllerService, PageUsersResponse, ModifyUserRequest, SetMoneyRequest, TotalStatRequest, TotalStatResponse, GetMoneyStatsRequest, GetMoneyStatsResponse } from '../../openapi';
+import { PageUserSearch, UserControllerService, PageUsersResponse, ModifyUserRequest, SetMoneyRequest, TotalStatRequest, TotalStatResponse, GetMoneyStatsRequest, GetMoneyStatsResponse, GetOnlineStatsRequest, GetOnlineStatsResponse, GetUserStatsRequest, GetUserStatsResponse } from '../../openapi';
 import { StatisticsRequest } from '../../openapi/model/statisticsRequest';
 import { sha1Hash } from '../auth/auth.service';
 import { LoaderService } from '../loader.service';
@@ -93,7 +93,23 @@ export class UserService extends BasePageableAkitaService<User, UserState, PageU
   }
   getMoneyStats(entity: GetMoneyStatsRequest): Observable<GetMoneyStatsResponse> {
     return this.controller.getMoneyStats(entity).pipe(
-      map((response: TotalStatResponse) => {
+      map((response: GetMoneyStatsResponse) => {
+        return response;
+      })
+    );
+  }
+
+  getOnlineStats(entity: GetOnlineStatsRequest): Observable<GetOnlineStatsResponse> {
+    return this.controller.getOnlineStats(entity).pipe(
+      map((response: GetOnlineStatsResponse) => {
+        return response;
+      })
+    );
+  }
+
+  getUserStats(entity: GetUserStatsRequest): Observable<GetUserStatsResponse> {
+    return this.controller.getUserStats(entity).pipe(
+      map((response: GetUserStatsResponse) => {
         return response;
       })
     );

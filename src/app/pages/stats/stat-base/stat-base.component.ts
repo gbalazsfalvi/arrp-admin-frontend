@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { GetMoneyStatsRequest, TotalStatRequest, TotalStatResponse } from 'src/app/shared/openapi';
+import { GetMoneyStatsRequest, GetOnlineStatsRequest, GetUserStatsRequest, TotalStatRequest, TotalStatResponse } from 'src/app/shared/openapi';
 import { LoaderService } from 'src/app/shared/service/loader.service';
 import { UserService } from 'src/app/shared/service/user/user.service';
 
@@ -12,6 +12,8 @@ export class StatBaseComponent implements OnInit {
   breadcrumbItemList: { name: string; path: string; translate: boolean; }[];
   moneyStats = {};
   bankStats = {};
+  onlineStats = {};
+  userStats = {};
   totalResponse: TotalStatResponse;
   constructor(
     private userService: UserService,
@@ -29,7 +31,14 @@ export class StatBaseComponent implements OnInit {
       this.userService.getMoneyStats(request2).subscribe((resp2) => {
         this.moneyStats = resp2.moneyList.reverse();
         this.bankStats = resp2.bankList.reverse();
-
+        const request3: GetOnlineStatsRequest = { count: 7 };
+        this.userService.getOnlineStats(request3).subscribe((resp3) => {
+          this.onlineStats = resp3.data.reverse();
+          const request4: GetUserStatsRequest = { count: 7 };
+          this.userService.getUserStats(request4).subscribe((resp4) => {
+            this.userStats = resp4.data.reverse();
+          });
+        });
       });
     });
 

@@ -12,7 +12,7 @@ export class MoneyStatsComponent implements OnInit, OnChanges {
   @Input() bankStats: MoneyCountDTO[] = [];
 
   multi: ChartSeries[];
-  view: any[] = [1000, 400];
+  view: any[] = [1200, 400];
 
   // options
   legend: boolean = true;
@@ -29,13 +29,12 @@ export class MoneyStatsComponent implements OnInit, OnChanges {
   minValue = 0
   maxValue = 500000000
   colorScheme = {
-    domain: ['#5AA454', '#E44D25', '#CFC0BB', '#7aa3e5', '#a8385d', '#aae3f5']
+    domain: ['#E44D25', '#CFC0BB', '#7aa3e5', '#a8385d', '#aae3f5']
   };
   constructor() { }
 
 
   ngOnInit(): void {
-    console.log(this.moneyStats);
   }
 
   ngOnChanges(changes: SimpleChanges): void {

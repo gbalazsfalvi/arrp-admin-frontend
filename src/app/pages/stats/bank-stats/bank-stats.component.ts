@@ -13,7 +13,7 @@ export class BankStatsComponent implements OnInit, OnChanges {
   @Input() bankStats: MoneyCountDTO[] = [];
 
   multi: ChartSeries[];
-  view: any[] = [1000, 400];
+  view: any[] = [1200, 400];
 
   // options
   legend: boolean = true;
