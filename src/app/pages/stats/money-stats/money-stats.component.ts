@@ -54,8 +54,8 @@ export class MoneyStatsComponent implements OnInit, OnChanges {
         findMax = c.value;
       }
     });
-    this.maxValue = findMax + 1000000;
-    this.minValue = findMin - 1000000;
+    this.maxValue = findMax + 10000000;
+    this.minValue = findMin - 10000000;
     this.bankStats.forEach(m => chartData2.push({ name: m.dateName, value: m.amount }));
     this.multi = [
       {

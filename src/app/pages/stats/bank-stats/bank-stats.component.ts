@@ -26,7 +26,7 @@ export class BankStatsComponent implements OnInit, OnChanges {
   xAxisLabel: string = 'Nap';
   yAxisLabel: string = 'Pénz';
   timeline: boolean = true;
-  curve = shape.curveCardinal.tension(0.3);
+  curve = shape.curveCardinal.tension(1.0);
   minValue = 0
   maxValue = 500000000
   colorScheme = {
@@ -56,8 +56,8 @@ export class BankStatsComponent implements OnInit, OnChanges {
         findMax = c.value;
       }
     });
-    this.maxValue = findMax + 3000000;
-    this.minValue = findMin - 3000000;
+    this.maxValue = findMax + 20000000;
+    this.minValue = findMin - 20000000;
     this.bankStats.forEach(m => chartData2.push({ name: m.dateName, value: m.amount }));
     this.multi = [
       /* {
