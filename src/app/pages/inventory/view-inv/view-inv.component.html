@@ -21,12 +21,26 @@
             <mat-cell *matCellDef="let row"> {{row.count}} </mat-cell>
         </ng-container>
 
+        <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> Név </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+                <button mat-icon-button (click)="copyMessage(row.name)" matTooltip="Másol"
+                    matTooltipPosition="above">
+                    <mat-icon color="accent">file_copy</mat-icon>
+
+                </button>
+            </mat-cell>
+
+        </ng-container>
+
+
+
         <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
         <mat-row *matRowDef="let row; columns: displayedColumns;">
         </mat-row>
     </mat-table>
 
-    <mat-paginator [pageSizeOptions]="[5,10,25,50]"></mat-paginator>
+    <mat-paginator [pageSizeOptions]="[8,25,50]"></mat-paginator>
 
 
 </mat-dialog-content>

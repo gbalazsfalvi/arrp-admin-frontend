@@ -4,6 +4,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { Inventory } from 'src/app/shared/service/inventory/inventory.model';
+import { NotificationService } from 'src/app/shared/service/notification.service';
 import { UserData } from '../../home/home.component';
 
 @Component({
@@ -13,7 +14,7 @@ import { UserData } from '../../home/home.component';
 })
 export class ViewInvComponent implements OnInit {
   unbanTitle = 'Unban';
-  displayedColumns = ['name', 'count'];
+  displayedColumns = ['name', 'count', 'actions'];
   dataSource: MatTableDataSource<UserData>;
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
@@ -25,6 +26,7 @@ export class ViewInvComponent implements OnInit {
   
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: Inventory,
+    private notify: NotificationService
     
   ) {
     const users = [];
@@ -47,5 +49,20 @@ export class ViewInvComponent implements OnInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Datasource defaults to lowercase matches
     this.dataSource.filter = filterValue;
+  }
+
+  copyMessage(val: string) {
+    const selBox = document.createElement('textarea');
+    selBox.style.position = 'fixed';
+    selBox.style.left = '0';
+    selBox.style.top = '0';
+    selBox.style.opacity = '0';
+    selBox.value = val;
+    document.body.appendChild(selBox);
+    selBox.focus();
+    selBox.select();
+    document.execCommand('copy');
+    document.body.removeChild(selBox);
+    this.notify.successMessage("Sikeresen vágólapra másolva");
   }
 }

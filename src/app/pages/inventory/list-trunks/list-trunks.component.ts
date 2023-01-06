@@ -55,7 +55,8 @@ export class ListTrunksComponent extends BaseList<Inventory, InventoryState, Pag
 
   viewInventory(row: Inventory) {
     const dialogRef = this.dialog.open(ViewInvComponent, {
-      maxWidth: '650px',
+      minWidth: '1000px',
+      minHeight: '600px',
       disableClose: true,
       data: row
     });
