@@ -5,10 +5,11 @@
             <mat-icon>refresh</mat-icon>
             <mat-label [translate]="'action.refresh'">Refresh</mat-label>
         </button>
-        <ct-search class="col-lg-3 margin-top-10" [control]="ownerForm" placeholder="{{'job.owner' | translate}}">
-        </ct-search>
         <ct-search class="col-lg-3 margin-top-10" [control]="labelForm" placeholder="{{'label.name' | translate}}">
         </ct-search>
+        <ct-search class="col-lg-3 margin-top-10" [control]="ownerForm" placeholder="{{'job.owner' | translate}}">
+        </ct-search>
+        
     </div>
     <mat-table [dataSource]="dataSource.data" matSort [class.isMobile]="isMobile">
         <!-- Checkbox Column default -->
