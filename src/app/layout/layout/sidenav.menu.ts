@@ -19,7 +19,7 @@ export const SIDE_NAV_MENU: NavItem[] = [
     fontAwesome: true,
     iconName: 'fa-chart-bar',
     route: '/statistics',
-    role: 10,
+    role: 8,
   },
   /* {
     displayName: 'menu.search-properties',
