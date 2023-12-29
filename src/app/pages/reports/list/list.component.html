@@ -1,0 +1,23 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList">
+    <ct-page-header-title>
+        <span [translate]="'Report statisztika'"></span>
+    </ct-page-header-title>
+    <ct-page-content>
+
+        <mat-tab-group>
+            <mat-tab>
+                <ng-template mat-tab-label>
+                    <mat-icon class="example-tab-icon margin-right-5">bar_chart</mat-icon>
+                    <span class="primary-color" [translate]="'label.statistics'"></span>
+                </ng-template>
+                <ng-template matTabContent>
+                    <app-statistics></app-statistics>
+                </ng-template>
+            </mat-tab>
+        </mat-tab-group>
+
+    </ct-page-content>
+    <ct-page-footer>
+
+    </ct-page-footer>
+</ct-base-page>

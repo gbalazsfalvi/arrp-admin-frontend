@@ -86,6 +86,14 @@ export const SIDE_NAV_MENU: NavItem[] = [
     route: '/duty',
     role: 10,
   },
+
+  {
+    displayName: 'Report statisztika',
+    fontAwesome: true,
+    iconName: 'fa-chart-area',
+    route: '/reports',
+    role: 10,
+  },
   {
     displayName: 'menu.admin-management.pp',
     fontAwesome: true,

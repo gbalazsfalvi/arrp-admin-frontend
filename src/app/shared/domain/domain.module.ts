@@ -10,6 +10,7 @@ import { ModifyUserGuard } from 'src/app/pages/user/modify/modify-user.guard';
 import { AuthService } from '../service/auth/auth.service';
 import { AutoLogoutService } from '../service/auth/auto-logout.service';
 import { OtpService } from '../service/auth/otp/otp.service';
+import { ReportsGuard } from 'src/app/pages/reports/reports.guard';
 
 
 
@@ -22,7 +23,7 @@ import { OtpService } from '../service/auth/otp/otp.service';
   providers: [
     AuthService, OtpService, AuthGuard,
     AutoLogoutService,
-    AdminGuard,CreateGuard, ModifyGuard, ModifyUserGuard, BanListGuard, DutyGuard
+    AdminGuard,CreateGuard, ModifyGuard, ModifyUserGuard, BanListGuard, DutyGuard, ReportsGuard
   ]
 })
 export class DomainModule { }

@@ -3,8 +3,8 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../../common/datasource-template/akita/akita.service';
-import {  } from '../../common/remove-diacrictis';
-import { CreateBanListRequest, CreateDutyRequest, DutyControllerService, GetAllDutyRequest, PageDutyResponse, PageDutySearch } from '../../openapi';
+import { } from '../../common/remove-diacrictis';
+import { CreateBanListRequest, CreateDutyRequest, DutyControllerService, GetAllDutyRequest, GetAllReportsRequest, PageDutyResponse, PageDutySearch } from '../../openapi';
 import { LoaderService } from '../loader.service';
 import { DutyControllerWrapperService } from './duty-controller-wrapper.service';
 import { Duty, toDuty } from './duty.model';
@@ -41,7 +41,7 @@ export class DutyService extends BasePageableAkitaService<Duty, DutyState, PageD
       )
     );
   }
-  
+
   refreshByIds(name: string): Observable<void> {
     return this.controller.pageDuty({
       page: {
@@ -82,7 +82,11 @@ export class DutyService extends BasePageableAkitaService<Duty, DutyState, PageD
     return this.controller.getAllDuty(request).pipe();
   }
 
-  
+  getAllReports(request: GetAllReportsRequest) {
+    return this.controller.getAllReports(request).pipe();
+  }
+
+
   create(request: CreateDutyRequest) {
     return this.controller.createDuty(request).pipe();
   }

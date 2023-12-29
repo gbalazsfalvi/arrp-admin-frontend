@@ -6,6 +6,7 @@ import { ProfileComponent } from './layout/profile/profile.component';
 import { AdminGuard } from './pages/admin/admin.guard';
 import { BanListGuard } from './pages/banlist/banlist.guard';
 import { DutyGuard } from './pages/duty/duty.guard';
+import { ReportsGuard } from './pages/reports/reports.guard';
 
 const routes: Routes = [
   { path: 'login', loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule) },
@@ -23,6 +24,7 @@ const routes: Routes = [
       { path: 'bank', loadChildren: () => import('./pages/bank/bank.module').then(m => m.BankModule) },
       { path: 'inventory', loadChildren: () => import('./pages/inventory/inventory.module').then(m => m.InventoryModule) },
       { path: 'duty', loadChildren: () => import('./pages/duty/duty.module').then(m => m.DutyModule), canActivate: [DutyGuard] },
+      { path: 'reports', loadChildren: () => import('./pages/reports/reports.module').then(m => m.ReportsModule), canActivate: [ReportsGuard] },
 
       { path: '**', redirectTo: '/home' }
     ],
