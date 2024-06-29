@@ -49,6 +49,14 @@ export const SIDE_NAV_MENU: NavItem[] = [
 
   },
   {
+    displayName: 'Közmunka',
+    fontAwesome: true,
+    iconName: 'fa-broom',
+    route: '/community',
+    role: 6,
+
+  },
+  {
     displayName: 'menu.admin-management.job',
     fontAwesome: true,
     iconName: 'fa-user-md',

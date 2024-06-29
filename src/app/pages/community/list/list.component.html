@@ -1,0 +1,158 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList">
+    <ct-page-header-title>
+        <span [translate]="'Közmunka lista'"></span>
+    </ct-page-header-title>
+    <ct-page-content>
+        <mat-toolbar style="background-color: #f5f5f5;">
+            <div class="table-toolbar width-100">
+                <button mat-raised-button color="primary" (click)="onCreate()" class="margin-right-10">
+                    <mat-icon>add</mat-icon>
+                    <mat-label [translate]="'Közmunka hozzáadása'">New</mat-label>
+                  </button>
+                <button mat-raised-button (click)="loadDataSource()">
+                    <mat-icon>refresh</mat-icon>
+                    <mat-label [translate]="'action.refresh'">Refresh</mat-label>
+                </button>
+                <br>
+
+                <span class="fill-remaining-space"></span>
+            </div>
+
+        </mat-toolbar>
+        <div class="row margin-top-10">
+            <div class="col-lg-3 margin-left-20">
+                <mat-slide-toggle [(ngModel)]="actual" (toggleChange)="actualChanged()" [labelPosition]="'after'">
+                    <mat-label>{{'Csak AKTÍV közmunkák listázása' | translate}}</mat-label>
+                </mat-slide-toggle>
+
+            </div>
+            <div class="col-lg-12"></div>
+            <div class="col-lg-4 margin-left-20 margin-top-10">
+                <mat-slide-toggle [(ngModel)]="only" (toggleChange)="onlyNewChanged()" [labelPosition]="'after'">
+                    <mat-label>{{'2023.09.11 ÓTA' | translate}}</mat-label>
+                </mat-slide-toggle>
+
+            </div>
+            <div class="col-lg-12"></div>
+            <div class="col-lg-3">
+                <ct-search class="col-lg-6 margin-top-10" [control]="valueForm" placeholder="License">
+                </ct-search>
+
+            </div>
+            <div class="col-lg-3">
+                <ct-search class="col-lg-6 margin-top-10" [control]="reasonForm"
+                    placeholder="{{'banlist.reason' | translate}}">
+                </ct-search>
+
+            </div>
+            <div class="col-lg-3">
+                <ct-search class="col-lg-6 margin-top-10" [control]="adminForm"
+                    placeholder="{{'Admin' | translate}}">
+                </ct-search>
+
+            </div>
+
+        </div>
+
+
+    </ct-page-content>
+    <ct-page-footer>
+        <div class="mat-elevation-z8">
+
+            <mat-table [dataSource]="dataSource.data" [class.isMobile]="isMobile" matSort>
+                <!-- Checkbox Column default -->
+                <ng-container matColumnDef="identifier">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>License</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-icon *ngIf="element.koziszorzo > 1" color="warn"
+                            matTooltip="{{'Szorzó: ' + element.koziszorzo + 'x' | translate }}"
+                            matTooltipPosition="above">warning</mat-icon>
+                        <mat-icon *ngIf="element.typeOfCommunityWork > 0" color="warn"
+                            matTooltip="{{'Típus: ' + element.typeOfCommunityWork + ' ' | translate }}"
+                            matTooltipPosition="above">format_list_numbered</mat-icon>
+                        <mat-label><b>{{element.id}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="name">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>IC név</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label><b>{{element.firstName + ' ' + element.lastName}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="currentCommunityValue">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Jelenlegi közmunka mennyiség</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label><b style="color: rgb(0, 190, 0);">{{element.currentCommunityValue ?
+                                element.currentCommunityValue : '0'}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="totalCommunityValue">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Összesen 2023.09.11-e óta</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label><b class="secondary-color">{{element.totalCommunityValue ?
+                                element.totalCommunityValue :
+                                '0'}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="sepruk">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Seprűk</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label><b>{{element.sepruk ? element.sepruk : '0'}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="lastMessage">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Indok</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label><b>{{element.lastMessage ? element.lastMessage : '-'}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="lastAdmin">
+                    <mat-header-cell *matHeaderCellDef >
+                        <mat-label>Admin</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label><b>{{element.lastAdmin ? element.lastAdmin : '-'}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="actions">
+                    <mat-header-cell *matHeaderCellDef>
+                        <mat-label [translate]="'label.actions'">Actions</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                        <button  mat-icon-button matTooltip="{{'Közmunka törlése' | translate }}"
+                            [disabled]="row?.currentCommunityValue === 0 || row.currentCommunityValue == undefined"
+                             (click)="deleteCommunity(row)"
+                            matTooltipPosition="above">
+                            <mat-icon  [ngClass]="{'dimmed-color' :(row?.currentCommunityValue === 0 || row?.currentCommunityValue == undefined), 'warning-color' :!(row?.currentCommunityValue === 0 || row?.currentCommunityValue == undefined)}">delete</mat-icon></button>
+                    </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onRowClicked(row)"
+                    [ngClass]="{ 'selected': isSelected(row), 'selected-hover': !isSelected(row)}">
+                </mat-row>
+            </mat-table>
+            <mat-paginator [length]="dataSource.totalCount" showFirstLastButtons>
+            </mat-paginator>
+        </div>
+    </ct-page-footer>
+</ct-base-page>

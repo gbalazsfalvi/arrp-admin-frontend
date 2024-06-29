@@ -11,6 +11,7 @@ import { BanlistControllerService } from './api/banlistController.service';
 import { CarsControllerService } from './api/carsController.service';
 import { CarshopControllerService } from './api/carshopController.service';
 import { ClientApiControllerService } from './api/clientApiController.service';
+import { CommunityControllerService } from './api/communityController.service';
 import { DutyControllerService } from './api/dutyController.service';
 import { InventoryControllerService } from './api/inventoryController.service';
 import { JobgradesControllerService } from './api/jobgradesController.service';

@@ -5,6 +5,7 @@ import { LayoutComponent } from './layout/layout/layout.component';
 import { ProfileComponent } from './layout/profile/profile.component';
 import { AdminGuard } from './pages/admin/admin.guard';
 import { BanListGuard } from './pages/banlist/banlist.guard';
+import { CommunityGuard } from './pages/community/community.guard';
 import { DutyGuard } from './pages/duty/duty.guard';
 import { ReportsGuard } from './pages/reports/reports.guard';
 
@@ -17,6 +18,7 @@ const routes: Routes = [
       { path: 'admins', loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminModule), canActivate: [AdminGuard] },
       { path: 'users', loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule) },
       { path: 'banlist', loadChildren: () => import('./pages/banlist/banlist.module').then(m => m.BanlistModule), canActivate: [BanListGuard] },
+      { path: 'community', loadChildren: () => import('./pages/community/community.module').then(m => m.CommunityModule), canActivate: [CommunityGuard] },
       { path: 'jobs', loadChildren: () => import('./pages/job/job.module').then(m => m.JobModule) },
       { path: 'statistics', loadChildren: () => import('./pages/stats/stats.module').then(m => m.StatsModule) },
       { path: 'cars', loadChildren: () => import('./pages/cars/cars.module').then(m => m.CarsModule) },

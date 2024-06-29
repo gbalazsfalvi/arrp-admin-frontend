@@ -11,6 +11,7 @@ import { AuthService } from '../service/auth/auth.service';
 import { AutoLogoutService } from '../service/auth/auto-logout.service';
 import { OtpService } from '../service/auth/otp/otp.service';
 import { ReportsGuard } from 'src/app/pages/reports/reports.guard';
+import { CommunityGuard } from 'src/app/pages/community/community.guard';
 
 
 
@@ -23,7 +24,7 @@ import { ReportsGuard } from 'src/app/pages/reports/reports.guard';
   providers: [
     AuthService, OtpService, AuthGuard,
     AutoLogoutService,
-    AdminGuard,CreateGuard, ModifyGuard, ModifyUserGuard, BanListGuard, DutyGuard, ReportsGuard
+    AdminGuard,CreateGuard, ModifyGuard, ModifyUserGuard, BanListGuard, DutyGuard, ReportsGuard, CommunityGuard
   ]
 })
 export class DomainModule { }
