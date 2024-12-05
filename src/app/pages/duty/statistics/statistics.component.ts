@@ -35,6 +35,8 @@ export class StatisticsComponent implements OnInit, OnChanges {
   yAxisLabel = 'Perc';
   timeline = false;
   doughnut = true;
+  barPadding = 0.02;
+
   colorScheme = {
     domain: ['#9370DB', '#87CEFA', '#FA8072', '#F00F50', '#90EE90', '#0070DB', '#000000']
   };
@@ -52,13 +54,19 @@ export class StatisticsComponent implements OnInit, OnChanges {
 
 
   ngOnInit(): void {
-    const date = new Date();
-    let latest_date = this.datepipe.transform(date, 'yyyy-MM-dd');
-    const day = moment.utc(date).subtract(7, 'days').toDate();
-    let lastWeek = this.datepipe.transform(day, 'yyyy-MM-dd');
-    this.fromDateForm.setValue(day);
+    let toDate = new Date();
+    toDate.setHours(23, 59, 59, 999);
 
-    this.toDateForm.setValue(date);
+    let latest_date = this.datepipe.transform(toDate, 'yyyy-MM-dd');
+
+    let fromDate = moment.utc(toDate).subtract(7, 'days').toDate();
+    fromDate.setHours(0, 0, 0, 0);
+
+    let lastWeek = this.datepipe.transform(fromDate, 'yyyy-MM-dd');
+
+    this.fromDateForm.setValue(fromDate);
+    this.toDateForm.setValue(toDate);
+
     this.loader.load(true);
     this.service.getallDuty({ secCode: 1234 }).subscribe(a => {
       this.statData = a.data;
@@ -66,17 +74,19 @@ export class StatisticsComponent implements OnInit, OnChanges {
       this.statData.sort((a, b) => {
         return <any>new Date(b.date) - <any>new Date(a.date);
       });
-      const tempIds = []
+
+      const tempIds = [];
       this.statData.forEach(element => {
         if (!tempIds.includes(element.identifier)) {
-          tempIds.push(element.identifier)
+          tempIds.push(element.identifier);
           this.adminList.push({ value: element.identifier, name: element.name });
           this.adminForm.setValue(this.adminList[0]);
         }
       });
-      this.loadStatData();
 
+      this.loadStatData();
     });
+
     this.fromDateForm.valueChanges.subscribe(() => {
       this.loadStatData();
     });
@@ -84,6 +94,8 @@ export class StatisticsComponent implements OnInit, OnChanges {
       this.loadStatData();
     });
   }
+
+
   formatDataLabel(value) {
     if (value === 0) {
       return ''
@@ -91,56 +103,60 @@ export class StatisticsComponent implements OnInit, OnChanges {
     return value + ' perc (' + (value / 60).toFixed(2) + ' óra)';
   }
   loadStatData() {
-    this.simpleChart = []
+    this.simpleChart = [];
     this.sumMax = 0;
     this.sumAll = 0;
     this.sumAvg = 0;
-    const sumAvgList = []
-    const ogFromDate = this.fromDateForm.value as Date;
-    let toDate = this.toDateForm.value as Date;
-    let latest_date = this.datepipe.transform(toDate, 'yyyy-MM-dd');
-
+    const sumAvgList = [];
+  
+    // Az eredeti keresési intervallumok timestamp formában
+    const ogFromDate = new Date(this.fromDateForm.value).setHours(0, 0, 0, 0); // Kezdődátum: 00:00:00
+    const toDate = new Date(this.toDateForm.value).setHours(23, 59, 59, 999);  // Végdátum: 23:59:59
+  
     this.statData.forEach(element => {
-      if (moment.utc(element.date) >= moment.utc(toDate).add(1, 'day')) {
-        // skip
-
-      } else {
-
-
-        if (ogFromDate < moment.utc(toDate).subtract(1, 'day').toDate() && latest_date != this.datepipe.transform(element.date, 'yyyy-MM-dd')) {
-          toDate = moment.utc(toDate).subtract(1, 'day').toDate();
+      // Elem dátumának timestampre konvertálása
+      const elementTimestamp = new Date(element.date).getTime();
+  
+      // Csak a megadott intervallumba eső és a megfelelő azonosítójú adatok feldolgozása
+      if (
+        element.identifier === this.adminForm.value.value &&
+        elementTimestamp >= ogFromDate && 
+        elementTimestamp <= toDate
+      ) {
+        // Összesített idő növelése
+        console.log(element.date);
+        console.log(element.minutes);
+        
+        
+        this.sumAll += element.minutes;
+  
+        // Maximum érték frissítése
+        if (this.sumMax < element.minutes) {
+          this.sumMax = element.minutes;
         }
-        latest_date = this.datepipe.transform(toDate, 'yyyy-MM-dd');
-        const simpleData: ChartDatas = {
-          name: latest_date,
-          value: element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0
-        }
-        this.sumAll = this.sumAll + (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0);
-        if (this.sumMax < (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0)) {
-          this.sumMax = element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date ? element.minutes : 0;
-        }
-        if (element.identifier === this.adminForm.value.value && this.datepipe.transform(element.date, 'yyyy-MM-dd') === latest_date) {
-
-          sumAvgList.push((element.minutes))
-        }
-        this.simpleChart.push(simpleData)
+  
+        // Átlaghoz hozzáadás
+        sumAvgList.push(element.minutes);
+  
+        // Diagram adatainak hozzáadása
+        this.simpleChart.push({
+          name: this.datepipe.transform(element.date, 'yyyy-MM-dd'),
+          value: element.minutes
+        });
       }
-
     });
-    var total = 0;
-    for (var i = 0; i < sumAvgList.length; i++) {
-      total += sumAvgList[i];
+  
+    // Átlag kiszámítása
+    if (sumAvgList.length > 0) {
+      this.sumAvg = this.sumAll / sumAvgList.length;
     }
-    var avg = total / sumAvgList.length;
-    this.simpleChart.forEach((element, index) => {
-      if (element.value === 0) {
-        this.simpleChart.splice(index, 1);
-      }
-    });
-
-
-
+  
+    // Diagram tisztítása: eltávolítja azokat az elemeket, ahol az érték 0
+    this.simpleChart = this.simpleChart.filter(element => element.value > 0);
   }
+  
+  
+
 
   onAdminChange() {
     this.loadStatData();

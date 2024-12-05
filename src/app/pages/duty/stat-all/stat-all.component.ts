@@ -61,23 +61,18 @@ export class StatAllComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     const date = new Date();
-    let latest_date = this.datepipe.transform(date, 'yyyy-MM-dd');
-    const day = moment.utc(date).subtract(4, 'days').toDate();
-    const day2 = moment.utc(date).subtract(30, 'days').toDate();
+    const todayEnd = new Date(date.setHours(23, 59, 59, 999)); // Sets to 23:59:59
 
-    let lastWeek = this.datepipe.transform(day, 'yyyy-MM-dd');
-    this.fromDateForm.setValue(day);
-    this.fromStatAllForm.setValue(day2);
+    const fourDaysAgo = moment().subtract(4, 'days').startOf('day').toDate(); // Sets to 00:00
+    const thirtyDaysAgo = moment().subtract(30, 'days').startOf('day').toDate(); // Sets to 00:00
 
-    this.toDateForm.setValue(date);
-    this.toStatAllForm.setValue(date);
+    this.fromDateForm.setValue(fourDaysAgo);
+    this.fromStatAllForm.setValue(thirtyDaysAgo);
 
-
-
-
-
-
+    this.toDateForm.setValue(todayEnd);
+    this.toStatAllForm.setValue(todayEnd);
   }
+
   select7() {
     const day2 = moment.utc(new Date()).subtract(7, 'days').toDate();
     this.fromStatAllForm.setValue(day2);
@@ -128,22 +123,47 @@ export class StatAllComponent implements OnInit, OnChanges {
   }
 
   viewStatistics() {
-    const result = this.statData.filter(a => (moment.utc(Date.parse(a.date.toString())).toDate()) >= this.fromStatAllForm.value && (moment.utc(Date.parse(a.date.toString())).toDate()) <= moment.utc(this.toStatAllForm.value).add(1, 'day').toDate())
-    const finalList = []
-    result.forEach(element => {
-      finalList[element.identifier] = finalList[element.identifier] ? { name: element.name, count: finalList[element.identifier].count + element.minutes } : { name: element.name, count: element.minutes }
+    // A fromDate és toDate timestamp formátumban történő beállítása
+    const fromDate = new Date(this.fromStatAllForm.value).setHours(0, 0, 0, 0); // Kezdő dátum (00:00:00)
+    const toDate = new Date(this.toStatAllForm.value).setHours(23, 59, 59, 999); // Befejező dátum (23:59:59)
+    console.log(fromDate);
+  
+    // A statData szűrése a megadott idő intervallum alapján
+    const result = this.statData.filter(a => {
+      // A statisztikai adat dátuma timestamp formátumba konvertálása
+      const date = new Date(a.date).getTime();
+      
+      // Szűrés a dátumok között, a dátumokat timestamp formátumban hasonlítjuk össze
+      return date >= fromDate && date <= toDate;
     });
-    const returnList = []
-    for (var key in finalList) {
-      returnList.push({ id: key, name: finalList[key].name, count: finalList[key].count })
+  
+    console.log(this.statData);
+  
+    // Az eredményeket egy új listába gyűjtjük
+    const finalList = [];
+    result.forEach(element => {
+      // A statisztikai adatokat az identifier alapján összesítjük
+      finalList[element.identifier] = finalList[element.identifier]
+        ? { name: element.name, count: finalList[element.identifier].count + element.minutes }
+        : { name: element.name, count: element.minutes };
+    });
+  
+    // Az összesített listát alakítjuk át a kívánt formátumba
+    const returnList = [];
+    for (let key in finalList) {
+      returnList.push({ id: key, name: finalList[key].name, count: finalList[key].count });
     }
+  
+    // Megnyitjuk a dialógust a végső adatokkal
     const dialogRef = this.dialog.open(ViewExtendedStatComponent, {
       minWidth: '650px',
       minHeight: '800px',
       disableClose: true,
       data: returnList
     });
-
   }
+  
+
+
 
 }

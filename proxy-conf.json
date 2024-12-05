@@ -1,9 +1,9 @@
 {
   "/service": {
-    "target": "http://localhost:8082/translator",
+    "target": "http://game-node.example.com:8082/translator",
     "secure": false,
     "headers": {
-      "X-Forwarded-For": "127.0.0.1",
+      "X-Forwarded-For": "game-node.example.com",
       "Origin-Token": "kVK1ij1e1sd3CKCRPvPlS70TzbA="
     }
   }

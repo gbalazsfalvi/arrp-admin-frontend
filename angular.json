@@ -104,10 +104,12 @@
           },
           "configurations": {
             "production": {
-              "browserTarget": "translator-client:build:production"
+              "browserTarget": "translator-client:build:production",
+              "proxyConfig": "proxy-conf.json"
             },
             "development": {
-              "browserTarget": "translator-client:build:development"
+              "browserTarget": "translator-client:build:development",
+              "proxyConfig": "proxy-conf.json"
             },
             "local_backend": {
               "browserTarget": "translator-client:build:development",
