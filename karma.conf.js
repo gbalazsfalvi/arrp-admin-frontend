@@ -25,7 +25,7 @@ module.exports = function (config) {
       suppressAll: true // removes the duplicated traces
     },
     coverageReporter: {
-      dir: require('path').join(__dirname, './coverage/translator-client'),
+      dir: require('path').join(__dirname, './coverage/arrp-admin-frontend'),
       subdir: '.',
       reporters: [
         { type: 'html' },

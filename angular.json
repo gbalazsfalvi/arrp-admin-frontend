@@ -6,7 +6,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "translator-client": {
+    "arrp-admin-frontend": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -42,17 +42,17 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/translator-client",
+            "outputPath": "dist/arrp-admin-frontend",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              "src/assets/translator",
+              "src/assets/brand",
               {
                 "glob": "favicon.ico",
-                "input": "src/assets/translator",
+                "input": "src/assets/brand",
                 "output": "/"
               },
               "src/assets"
@@ -98,21 +98,21 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "translator-client:build",
+            "browserTarget": "arrp-admin-frontend:build",
                 "host": "0.0.0.0",
               "port": 4200
           },
           "configurations": {
             "production": {
-              "browserTarget": "translator-client:build:production",
+              "browserTarget": "arrp-admin-frontend:build:production",
               "proxyConfig": "proxy-conf.json"
             },
             "development": {
-              "browserTarget": "translator-client:build:development",
+              "browserTarget": "arrp-admin-frontend:build:development",
               "proxyConfig": "proxy-conf.json"
             },
             "local_backend": {
-              "browserTarget": "translator-client:build:development",
+              "browserTarget": "arrp-admin-frontend:build:development",
               "proxyConfig": "proxy-conf.json"
             }
           },
@@ -121,7 +121,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "translator-client:build"
+            "browserTarget": "arrp-admin-frontend:build"
           }
         },
         "test": {
@@ -145,5 +145,5 @@
       }
     }
   },
-  "defaultProject": "translator-client"
+  "defaultProject": "arrp-admin-frontend"
 }
